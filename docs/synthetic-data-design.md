@@ -43,7 +43,7 @@ S03 is deliberately mixed. Two libraries are GxP and two are not, so the correct
 | ISS-09 | Exact duplicate onboarding checklist | Source analysis | Minor |
 | ISS-10 | Superseded agreement still in the live library | Source analysis | Minor |
 
-Eight issues are detectable by comparing source and target. Three are detectable from the source inventory alone (ISS-07 is counted in both groups because the log and the comparison both reveal it).
+Seven issues (ISS-01 to ISS-07) are detectable by comparing source and target. Three (ISS-08 to ISS-10) are detectable from the source inventory alone. ISS-07 is also visible in the migration log.
 
 ## Built-in self-check
 

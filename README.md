@@ -34,7 +34,7 @@ Anything that can be checked with a rule is checked with a rule, so results repe
 
 - [x] **Phase 0:** Scenario, synthetic data and answer key (`data/`)
 - [x] **Phase 0:** Intended use and risk assessment for the AI tool (`docs/`)
-- [ ] **Phase 1:** Reconciliation script, with tests and a report
+- [x] **Phase 1:** Reconciliation script, with tests and a report (`src/`, `tests/`, `evaluation/phase1_results.md`)
 - [ ] **Phase 2:** GxP classifier, accuracy measured against the key
 - [ ] **Phase 3:** RTM and test case drafting from a sample URS
 - [ ] **Phase 4:** Human review log (AI suggestion vs human decision)
@@ -49,9 +49,14 @@ data/
 docs/
   intended-use-and-risk-assessment.md
   synthetic-data-design.md
-src/                            added from Phase 1
-tests/                          added from Phase 1
-evaluation/                     added from Phase 2
+src/
+  reconcile.py                  Phase 1: read-only source vs target comparison
+tests/
+  test_reconcile.py             35 automated tests
+evaluation/
+  evaluate_phase1.py            compares findings with the answer key
+  phase1_results.md             measured results
+reports/                        output of reconcile.py (findings CSV and report)
 ```
 
 ## Getting started
@@ -65,6 +70,20 @@ python3 data/generate_synthetic_data.py
 ```
 
 The script rebuilds `data/synthetic/` and ends with a self-check. If that check passes, the planted issues match the real differences between the source and target files.
+
+Then run the Phase 1 tool, its tests and the evaluation:
+
+```
+python3 src/reconcile.py
+python3 -m unittest discover -s tests
+python3 evaluation/evaluate_phase1.py
+```
+
+On Windows, use `python` instead of `python3` if `python3` is not recognised. The tests print one line starting with `ERROR:`. That is an expected message from a test that feeds the tool a bad file on purpose.
+
+## Phase 1 result (measured, synthetic data)
+
+The reconciliation tool found **10 of 10** planted issues with **0 false positives** and flagged **0 of 93** unchanged documents. The tests were also checked by deliberately breaking the tool four ways, and each break was caught. Details and caveats are in `evaluation/phase1_results.md`. This shows the method works on a small, clean data set. It does not show performance on real migrations.
 
 ## Principles
 

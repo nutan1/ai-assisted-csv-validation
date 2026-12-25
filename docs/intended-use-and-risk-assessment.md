@@ -45,8 +45,8 @@ R6 is the risk to watch most closely. It remains **Medium** after controls, beca
 
 | Tool | Criterion |
 |---|---|
-| Reconciliation script | Detects all 8 reconciliation-detectable planted issues. No false positives on unchanged documents. |
-| Duplicate and stale finder | Detects all 3 source-analysis planted issues. |
+| Reconciliation script | Detects all 7 source-to-target planted issues (ISS-01 to ISS-07). No unchanged document flagged. |
+| Duplicate and stale finder | Detects all 3 source-only planted issues (ISS-08 to ISS-10). |
 | GxP classifier | Correct on all clear library-level cases. The mixed site is correctly flagged for human decision. Any miss on a GxP library is a failure of the criterion, regardless of overall accuracy. |
 | RTM and test drafter | Every URS requirement appears in the RTM. All drafts are reviewed. The percentage corrected is measured and reported. |
 
@@ -56,7 +56,7 @@ Setting the criteria first prevents me from adjusting the bar after seeing the r
 
 | Item | Evidence | Phase |
 |---|---|---|
-| Reconciliation | Unit tests plus a run against the synthetic data, compared to `answer_key.csv` | 1 |
+| Reconciliation | 35 automated tests, a mutation check, and a run against the synthetic data compared to `answer_key.csv` (`evaluation/phase1_results.md`) | 1 |
 | Classifier | Accuracy table against `site_classification_key.csv` and `library_classification_key.csv`, with failures listed | 2 |
 | RTM drafter | Coverage check and correction log | 3 |
 | Human review log | Sample log showing AI suggestion vs decision | 4 |
