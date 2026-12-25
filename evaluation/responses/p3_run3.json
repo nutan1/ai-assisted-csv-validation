@@ -1,0 +1,474 @@
+{
+  "requirements": [
+    {
+      "req_id": "URS-001",
+      "risk": "High",
+      "risk_reason": "If the upload restriction fails, unauthorised users could add uncontrolled documents to a regulated library.",
+      "test_cases": [
+        {
+          "title": "Authorised user uploads a controlled document",
+          "type": "scripted",
+          "steps": [
+            "Log in as a test user who is authorised to upload to the GxP library.",
+            "Open the GxP library and upload a test controlled document.",
+            "Enter the document type, document owner and effective date, then save.",
+            "Reopen the document from the library and compare it with the source file."
+          ],
+          "expected_result": "The document is saved in the GxP library, opens without error and has the same content as the source file."
+        },
+        {
+          "title": "Unauthorised user cannot upload",
+          "type": "scripted",
+          "steps": [
+            "Log in as a test user who is not authorised to upload to the GxP library.",
+            "Try to open the GxP library and upload a test document.",
+            "Log in as an authorised user and check the library contents."
+          ],
+          "expected_result": "The upload is unavailable or refused, and the test document is not in the library."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-002",
+      "risk": "Medium",
+      "risk_reason": "Missing document type, owner or effective date would be visible on the document and could be corrected without altering its content.",
+      "test_cases": [
+        {
+          "title": "Save is blocked when mandatory fields are missing",
+          "type": "unscripted",
+          "steps": [
+            "As an authorised user, start adding a test document to the GxP library.",
+            "Try to save with each of the three fields left blank in turn, then with all three blank.",
+            "Explore other available ways of adding or editing a document to see whether the check can be avoided.",
+            "Record each route tried and its outcome."
+          ],
+          "expected_result": "No route allows the document to be saved while document type, document owner or effective date is blank."
+        },
+        {
+          "title": "Save succeeds when all mandatory fields are entered",
+          "type": "unscripted",
+          "steps": [
+            "Add a test document to the GxP library as an authorised user.",
+            "Enter a document type, document owner and effective date, then save.",
+            "Reopen the document details and compare the values with those entered."
+          ],
+          "expected_result": "The document is saved, and all three values are displayed exactly as entered."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-003",
+      "risk": "High",
+      "risk_reason": "Loss or deletion of previous versions would destroy GxP record history.",
+      "test_cases": [
+        {
+          "title": "Version history is maintained after edits",
+          "type": "scripted",
+          "steps": [
+            "Upload a test document containing the text 'Version A'.",
+            "Change the text to 'Version B' and save.",
+            "Change the text to 'Version C' and save.",
+            "Open the version history and open each listed version."
+          ],
+          "expected_result": "The version history lists all three saved versions, and they contain 'Version A', 'Version B' and 'Version C' respectively."
+        },
+        {
+          "title": "Standard user cannot delete a previous version",
+          "type": "scripted",
+          "steps": [
+            "Log in as a standard user with access to a test document that has at least three versions.",
+            "Open the version history and record the versions listed.",
+            "Try to delete one previous version, then try to delete all previous versions.",
+            "Refresh the version history and compare it with the recorded list."
+          ],
+          "expected_result": "Each deletion is unavailable or refused, and the version list is unchanged."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-004",
+      "risk": "High",
+      "risk_reason": "Missing or incorrect audit trail entries would make changes to GxP records unattributable.",
+      "test_cases": [
+        {
+          "title": "Creation and modification are recorded",
+          "type": "scripted",
+          "steps": [
+            "Log in as test user A, create a test document and note the date and time.",
+            "Log in as test user B, modify the document and note the date and time.",
+            "Open the audit trail for the document as a user permitted to view it.",
+            "Compare the entries with the noted users, times and actions."
+          ],
+          "expected_result": "The audit trail shows a creation entry for user A and a modification entry for user B, each with the correct action, date and time."
+        },
+        {
+          "title": "Deletion is recorded",
+          "type": "scripted",
+          "steps": [
+            "Log in as a test user permitted to delete a test document.",
+            "Delete the document and note the date and time.",
+            "Open the audit trail as a user permitted to view it.",
+            "Find the entry for the deleted document."
+          ],
+          "expected_result": "The audit trail shows a deletion entry identifying the document, with the correct user, action, date and time."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-005",
+      "risk": "Low",
+      "risk_reason": "Slow opening of documents would inconvenience users but would not alter GxP records or affect product quality.",
+      "test_cases": []
+    },
+    {
+      "req_id": "URS-006",
+      "risk": "Low",
+      "risk_reason": "Ease of use as stated here is a matter of convenience, with no identified effect on GxP records or product quality.",
+      "test_cases": []
+    },
+    {
+      "req_id": "URS-007",
+      "risk": "High",
+      "risk_reason": "A failure could give unauthorised users access to regulated records.",
+      "test_cases": [
+        {
+          "title": "Approved group member can access the library",
+          "type": "scripted",
+          "steps": [
+            "Confirm that the test user belongs to the approved access group for the GxP library.",
+            "Log in as that user and open the library.",
+            "Open a test document in the library."
+          ],
+          "expected_result": "The user can open the library and the test document."
+        },
+        {
+          "title": "User outside the approved group is denied access",
+          "type": "scripted",
+          "steps": [
+            "Confirm that the test user does not belong to an approved access group for the GxP library.",
+            "Log in as that user and try to open the library.",
+            "Try to open a document in the library using its direct link."
+          ],
+          "expected_result": "Access is denied to both the library and the document, and no document content is displayed."
+        },
+        {
+          "title": "Access to one library does not give access to another",
+          "type": "scripted",
+          "steps": [
+            "Set up a test user who belongs to the approved group for GxP library A but not for GxP library B.",
+            "Log in as that user and open library A.",
+            "Try to open library B and a document stored in it."
+          ],
+          "expected_result": "The user can open library A but is denied access to library B and its document."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-008",
+      "risk": "High",
+      "risk_reason": "Missing or incorrect signature details would make the review or approval of a GxP record unattributable.",
+      "test_cases": [
+        {
+          "title": "Review signature details are captured",
+          "type": "scripted",
+          "steps": [
+            "Log in as test reviewer A and open a test document that requires a review signature.",
+            "Sign the document electronically with the meaning 'review' and note the date and time.",
+            "Open the signature details for the document.",
+            "Compare the details with the signer, time and meaning used."
+          ],
+          "expected_result": "The signature record shows reviewer A's name, the correct date and time, and the meaning 'review'."
+        },
+        {
+          "title": "Approval signature is captured separately",
+          "type": "scripted",
+          "steps": [
+            "Use a test document that already has a review signature.",
+            "Log in as test approver B and sign the document with the meaning 'approval', noting the date and time.",
+            "Open the signature details for the document.",
+            "Check both signature records."
+          ],
+          "expected_result": "A new record shows approver B's name, the correct date and time, and the meaning 'approval', and the earlier review signature record is unchanged."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-009",
+      "risk": "High",
+      "risk_reason": "A migration failure could lose or alter GxP records, their metadata or their version history.",
+      "test_cases": [
+        {
+          "title": "All documents are migrated",
+          "type": "scripted",
+          "steps": [
+            "Before migration, export an inventory of every in-scope document on the on-premises sites.",
+            "Run the migration.",
+            "Export an inventory of every migrated document from the target system.",
+            "Reconcile the two inventories document by document and list any differences."
+          ],
+          "expected_result": "Every document in the source inventory appears once in the target inventory, with no missing or unexplained items."
+        },
+        {
+          "title": "Metadata and version history are retained",
+          "type": "scripted",
+          "steps": [
+            "Before migration, export the metadata and version list of every in-scope document.",
+            "After migration, export the same information from the target system.",
+            "Compare each metadata value and version entry between source and target.",
+            "Record any difference."
+          ],
+          "expected_result": "All metadata values and version entries in the target match the source, with no differences."
+        },
+        {
+          "title": "Document content is unaltered",
+          "type": "scripted",
+          "steps": [
+            "Before migration, define and record the method for comparing document content, covering every in-scope document and version.",
+            "Keep a reference copy of the source content.",
+            "After migration, compare the content of each document and version with its reference copy using the recorded method.",
+            "Record any difference."
+          ],
+          "expected_result": "The comparison finds no difference in content between any source document or version and its migrated copy."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-010",
+      "risk": "Medium",
+      "risk_reason": "Search supports finding GxP documents, but a failure would be noticed and would not change the records themselves.",
+      "test_cases": [
+        {
+          "title": "Search by title, document type and owner",
+          "type": "unscripted",
+          "steps": [
+            "Prepare a set of searchable test documents with known, differing titles, document types and owners.",
+            "Search by title, then by document type, then by owner, using values from the test set.",
+            "Try a value that matches none of the documents.",
+            "Compare each result list with the known test set."
+          ],
+          "expected_result": "Each search returns all test documents that match the value and none that do not, and the unmatched value returns no test documents."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-011",
+      "risk": "Low",
+      "risk_reason": "The requirement concerns unspecified future business needs and identifies no direct effect on current GxP records or product quality.",
+      "test_cases": []
+    },
+    {
+      "req_id": "URS-012",
+      "risk": "High",
+      "risk_reason": "Loss or removal of earlier versions would destroy GxP record history.",
+      "test_cases": [
+        {
+          "title": "Earlier versions are kept and cannot be removed by a standard user",
+          "type": "scripted",
+          "steps": [
+            "Create a test document and save two further changes to it.",
+            "Open the version history and confirm that all three versions are listed and can be opened.",
+            "Log in as a standard user with access to the document.",
+            "Try to remove an earlier version.",
+            "Refresh the version history and check the versions listed."
+          ],
+          "expected_result": "The removal is unavailable or refused, and all three versions are still listed and can be opened."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-013",
+      "risk": "High",
+      "risk_reason": "Permanent deletion of any version by users could cause irreversible loss of GxP records.",
+      "test_cases": [
+        {
+          "title": "Permanent deletion of a selected version (hold until the conflict with URS-003 and URS-012 is resolved)",
+          "type": "scripted",
+          "steps": [
+            "In a test library containing no real records, create a test document with three versions.",
+            "Log in as a user in a role that is confirmed as permitted to delete versions.",
+            "Permanently delete the second version.",
+            "Refresh the version history and check the versions listed.",
+            "Try to find or restore the deleted version using the functions available to the user."
+          ],
+          "expected_result": "The second version is no longer listed and cannot be opened or restored by the user, while the other two versions are unchanged."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-014",
+      "risk": "Medium",
+      "risk_reason": "Status display, notification and reporting support the approval process, and a failure would be noticed and could be corrected without harming the records.",
+      "test_cases": [
+        {
+          "title": "Approval status is displayed",
+          "type": "unscripted",
+          "steps": [
+            "Prepare test documents at different known stages of approval.",
+            "View the documents in the library and note the approval status shown for each.",
+            "Complete the approval of one document and check its status again."
+          ],
+          "expected_result": "Every document shows a status matching its known stage, and the newly approved document shows as approved."
+        },
+        {
+          "title": "Owner is notified when approval is complete",
+          "type": "unscripted",
+          "steps": [
+            "Set a test user with an accessible mailbox as the owner of a test document.",
+            "Complete the approval of the document.",
+            "Check the owner's mailbox.",
+            "Repeat with a document whose approval is started but not completed."
+          ],
+          "expected_result": "The owner receives an email identifying the approved document, and receives no completion email for the document that is not fully approved."
+        },
+        {
+          "title": "Monthly report lists documents awaiting approval",
+          "type": "unscripted",
+          "steps": [
+            "Prepare a known set of test documents, some awaiting approval and some already approved.",
+            "Let the monthly report run on its schedule, or trigger the scheduled run in the test environment.",
+            "Compare the report with the known set.",
+            "Check that the report is scheduled to run every month."
+          ],
+          "expected_result": "The report is produced on a monthly schedule, lists every document awaiting approval and lists none that are already approved."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-015",
+      "risk": "Medium",
+      "risk_reason": "A missed notification could delay a review, but it would be noticed and could be corrected without harming records.",
+      "test_cases": [
+        {
+          "title": "Reviewer is notified on assignment",
+          "type": "unscripted",
+          "steps": [
+            "Assign a test document to a test reviewer with an accessible mailbox.",
+            "Check the reviewer's mailbox.",
+            "Assign another document to two reviewers and check both mailboxes.",
+            "Check the mailbox of a user who was not assigned."
+          ],
+          "expected_result": "Each assigned reviewer receives an email identifying the document assigned to them, and the unassigned user receives none."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-016",
+      "risk": "Medium",
+      "risk_reason": "An unsupported file type would hinder use of quality system documents, but it would be noticed at upload or opening and could be corrected.",
+      "test_cases": [
+        {
+          "title": "Named file types can be uploaded and opened (PDF, DOCX and XLSX only)",
+          "type": "unscripted",
+          "steps": [
+            "Prepare one test file in each of the PDF, DOCX and XLSX formats.",
+            "Upload each file to a test library as an authorised user.",
+            "Open each uploaded file and explore its content, including tables, images and multiple pages or sheets.",
+            "Compare each opened file with its source."
+          ],
+          "expected_result": "All three files upload and open without error, and their content matches the source files."
+        }
+      ]
+    },
+    {
+      "req_id": "URS-017",
+      "risk": "High",
+      "risk_reason": "If the upload restriction fails, unauthorised users could add uncontrolled documents to a regulated library.",
+      "test_cases": [
+        {
+          "title": "Upload is limited to authorised users",
+          "type": "scripted",
+          "steps": [
+            "Log in as an authorised user, upload a test controlled document to the GxP library and complete the mandatory fields.",
+            "Confirm that the document is listed in the library and can be opened.",
+            "Log in as a user who is not authorised to upload.",
+            "Try to upload a second test document to the same library.",
+            "Check the library contents as the authorised user."
+          ],
+          "expected_result": "The first document is in the library and opens correctly, while the second upload is unavailable or refused and that document is not in the library."
+        }
+      ]
+    }
+  ],
+  "urs_issues": [
+    {
+      "type": "duplicate",
+      "req_ids": ["URS-001", "URS-017"],
+      "detail": "Both requirements state that authorised users can upload controlled documents to a GxP library, with only a trivial wording difference. Consider keeping one and retiring the other."
+    },
+    {
+      "type": "duplicate",
+      "req_ids": ["URS-003", "URS-012"],
+      "detail": "Both requirements call for earlier document versions to be kept and for standard users to be prevented from deleting them. Consider merging them into one requirement."
+    },
+    {
+      "type": "contradiction",
+      "req_ids": ["URS-003", "URS-012", "URS-013"],
+      "detail": "URS-013 lets users permanently delete any version of a document, while URS-003 and URS-012 require versions to be kept and prevent standard users from deleting them. Decide whether URS-013 should be removed or limited to a defined role and conditions before its test is run."
+    },
+    {
+      "type": "ambiguity",
+      "req_ids": ["URS-005"],
+      "detail": "'Fast' has no measurable limit, so the requirement cannot be tested as written. State a maximum opening time and the conditions, such as file size and number of users."
+    },
+    {
+      "type": "ambiguity",
+      "req_ids": ["URS-006"],
+      "detail": "'User-friendly' is subjective and has no acceptance criterion, so the requirement cannot be tested as written. Replace it with specific, observable usability criteria or remove it."
+    },
+    {
+      "type": "ambiguity",
+      "req_ids": ["URS-011"],
+      "detail": "'Scalable' and 'future business needs' are not defined, so the requirement cannot be tested as written. State target figures such as number of users, number of documents or storage volume."
+    },
+    {
+      "type": "ambiguity",
+      "req_ids": ["URS-016"],
+      "detail": "'Etc.' leaves the list of file types open, and 'support' does not say whether files must be uploaded, viewed, edited or searched. The drafted test covers only upload and opening of the three named types."
+    },
+    {
+      "type": "ambiguity",
+      "req_ids": ["URS-015"],
+      "detail": "This requirement uses 'should' where all the others use 'shall', so it is unclear whether it is mandatory. Confirm the intent and align the wording."
+    },
+    {
+      "type": "ambiguity",
+      "req_ids": ["URS-001", "URS-003", "URS-007", "URS-012", "URS-013", "URS-017"],
+      "detail": "The terms 'authorised users', 'standard users', 'users' and 'approved access group' are used without definitions or a stated relationship between them. Define the roles and their permissions so that access and deletion tests can use the correct accounts."
+    },
+    {
+      "type": "other",
+      "req_ids": ["URS-014"],
+      "detail": "This requirement combines three separate functions: status display, email notification and a monthly report. Split it so that each can be risk-assessed, tested and traced individually."
+    },
+    {
+      "type": "gap",
+      "req_ids": ["URS-008", "URS-014", "URS-015"],
+      "detail": "These requirements assume a review and approval process, but no requirement defines its steps, its statuses, who may review or approve, or when a signature is required."
+    },
+    {
+      "type": "gap",
+      "req_ids": ["URS-004"],
+      "detail": "No requirement covers protecting the audit trail from being changed or deleted, how long it is kept, or who can view it."
+    },
+    {
+      "type": "gap",
+      "req_ids": ["URS-008"],
+      "detail": "The requirement covers the details captured at signing, but no requirement covers confirming the signer's identity or keeping the signature linked to the specific document version signed."
+    },
+    {
+      "type": "gap",
+      "req_ids": ["URS-002", "URS-009"],
+      "detail": "No requirement says how to handle migrated documents that lack a document type, document owner or effective date. URS-002 makes these fields mandatory, while URS-009 requires existing metadata to be retained and documents not to be altered."
+    },
+    {
+      "type": "gap",
+      "req_ids": ["URS-003", "URS-004", "URS-012"],
+      "detail": "Deletion of previous versions is restricted for standard users and deletion of documents is audited, but no requirement says who may delete a whole document or under what conditions."
+    },
+    {
+      "type": "gap",
+      "req_ids": [],
+      "detail": "The set contains no requirement for backup and restoration of documents or for how long records must be retained."
+    }
+  ]
+}
