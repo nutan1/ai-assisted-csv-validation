@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in computer system validation</title>
+<meta name="claude:search" content="An interactive guide for computer system validation (CSV) engineers on where AI helps across the validation lifecycle, where a person must decide, and how to move from learning to operating AI safely. Switch between pharma, medical device and digital health views. Includes a four-stage transition path, a risk and control table, and measured results from a small synthetic proof of concept. Also known as CSA, GxP, GAMP 5, AI in regulated validation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one column, summary first, then filterable activity cards, transition path, risks, worked example.
+   Palette: cool paper ground, ink, blue for AI work, rust for human decisions, teal for rule checks. */
+:root{
+  --bg:#f2f5f7;--card:#ffffff;--ink:#101c26;--mute:#4f616e;--line:#d5dde3;
+  --ai:#1f4e8c;--ai-bg:#e3ecf8;
+  --hu:#9a4a0b;--hu-bg:#fbebda;
+  --ru:#0b6b63;--ru-bg:#dff1ee;
+  --good:#1b6b3a;--warn:#8a5a00;--bad:#9b2c2c;
+  --good-bg:#e1f3e7;--warn-bg:#fbf0d0;--bad-bg:#f8e2e2;
+  --head:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e171e;--card:#16222b;--ink:#e6edf1;--mute:#9bb0bc;--line:#2a3b46;
+  --ai:#8db4ee;--ai-bg:#182a45;--hu:#f0a766;--hu-bg:#3b2814;--ru:#59c4b8;--ru-bg:#11332f;
+  --good:#6fcf92;--warn:#f0c15a;--bad:#f09090;--good-bg:#12331f;--warn-bg:#3a2e0e;--bad-bg:#3d1b1b;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e171e;--card:#16222b;--ink:#e6edf1;--mute:#9bb0bc;--line:#2a3b46;
+  --ai:#8db4ee;--ai-bg:#182a45;--hu:#f0a766;--hu-bg:#3b2814;--ru:#59c4b8;--ru-bg:#11332f;
+  --good:#6fcf92;--warn:#f0c15a;--bad:#f09090;--good-bg:#12331f;--warn-bg:#3a2e0e;--bad-bg:#3d1b1b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
+  padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1060px;margin:0 auto}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.8rem,4.6vw,2.7rem);max-width:20ch}
+h2{font-size:1.45rem}
+h3{font-size:1.02rem}
+p{margin:0}
+section{margin-top:52px}
+.sub{color:var(--mute);max-width:64ch;margin-top:12px}
+.lead{color:var(--mute);max-width:70ch;margin:8px 0 18px}
+.note{margin-top:18px;padding:12px 16px;border-left:4px solid var(--hu);background:var(--hu-bg);border-radius:0 8px 8px 0;font-size:.93rem;max-width:80ch}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:10px}
+.controls{display:flex;flex-wrap:wrap;gap:18px 28px;margin:6px 0 18px}
+.grp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.grp>span{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:.9rem;padding:7px 13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible,a:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.domain{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 24px}
+.domain div{min-width:0}
+.domain b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:16px 0 8px;border:1px solid var(--line)}
+.bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;font-size:.85rem;min-width:0}
+.bar .s-h{background:var(--hu-bg);color:var(--hu)}.bar .s-d{background:var(--ai-bg);color:var(--ai)}.bar .s-r{background:var(--ru-bg);color:var(--ru)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.legend .l-h{color:var(--hu)}.legend .l-d{color:var(--ai)}.legend .l-r{color:var(--ru)}
+.legend em{font-style:normal;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
+.act{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.act header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
+.fit-High{background:var(--good-bg);color:var(--good)}.fit-Medium{background:var(--warn-bg);color:var(--warn)}.fit-Low{background:var(--bad-bg);color:var(--bad)}
+.c-h{background:var(--hu-bg);color:var(--hu)}.c-d{background:var(--ai-bg);color:var(--ai)}.c-r{background:var(--ru-bg);color:var(--ru)}
+.act dl{margin:0;display:grid;gap:7px;font-size:.92rem}
+.act dt{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.act dd{margin:0}
+.act>.pill{align-self:flex-start}
+.empty{color:var(--mute);padding:14px 0}
+ol.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;counter-reset:st}
+ol.path li{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ai);border-radius:10px;padding:16px 18px;counter-increment:st;display:flex;flex-direction:column;gap:8px;min-width:0}
+ol.path li::before{content:"Stage " counter(st);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600}
+ol.path p{font-size:.92rem}
+ol.path .exit{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:.88rem;color:var(--mute)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;width:22%}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:.93rem}.card li{margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.kpi .n{font-family:var(--head);font-size:1.9rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .t{font-weight:600;margin-top:4px}
+.kpi p{font-size:.88rem;color:var(--mute);margin-top:6px}
+a{color:var(--ai)}
+footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;max-width:80ch}
+@media (prefers-reduced-motion:no-preference){.seg button{transition:background .15s,color .15s}}
+</style>
+
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Computer system validation · regulated health industries</p>
+<h1>Where AI helps a validation engineer, and where a person must decide</h1>
+<p class="sub">A working guide to the CSV lifecycle with AI in it: which activities gain the most, which stay with people, and how to move from trying a tool to running one under control.</p>
+<p class="note"><strong>How to read the ratings.</strong> The fit ratings and controls on this page are the author's professional judgement, offered for discussion. They are not industry statistics. The only measured figures are in the last section, from a small proof of concept on synthetic data.</p>
+</header>
+
+<section aria-labelledby="h-act">
+<h2 id="h-act">The validation lifecycle, activity by activity</h2>
+<p class="lead">Pick your setting. The activities stay the same, but the systems, rules and cautions change.</p>
+<div class="controls">
+  <div class="grp"><span>Setting</span><div class="seg" id="dom" role="group" aria-label="Setting"></div></div>
+  <div class="grp"><span>Who controls the outcome</span><div class="seg" id="ctl" role="group" aria-label="Filter by control"></div></div>
+  <div class="grp"><span>AI fit</span><div class="seg" id="fit" role="group" aria-label="Filter by AI fit"></div></div>
+</div>
+<div class="domain" id="domain"></div>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="legend" id="legend"></div>
+<div class="grid" id="grid" style="margin-top:18px"></div>
+<p class="empty" id="empty" hidden>No activity matches this filter.</p>
+</section>
+
+<section aria-labelledby="h-path">
+<h2 id="h-path">How to move from trying AI to running it</h2>
+<p class="lead">Each stage ends with evidence you can show a quality reviewer. Do not skip to the last stage.</p>
+<ol class="path">
+<li><h3>Learn on safe material</h3><p>Use fictional or public documents only. Try one tool on one task. Learn how it fails: invented citations, confident wrong answers, different results on each run.</p><p class="exit"><strong>Exit:</strong> you can describe three ways the tool got it wrong.</p></li>
+<li><h3>Pilot one low-risk task</h3><p>Pick work where a person already checks the output, such as drafting test steps or reviewing a URS. Compare the output with answers you already know.</p><p class="exit"><strong>Exit:</strong> a written comparison of AI output and known answers.</p></li>
+<li><h3>Assess and validate the AI tool</h3><p>Write intended use and a risk assessment. Set acceptance criteria before any run. Run it several times, record the model and prompt version, and report every result including the misses.</p><p class="exit"><strong>Exit:</strong> a summary report that says fit, or not fit, for the stated use.</p></li>
+<li><h3>Operate under control</h3><p>Version prompts and models. Put changes through change control. Log each AI suggestion beside the human decision. Review performance periodically, and retrain people on automation bias.</p><p class="exit"><strong>Exit:</strong> periodic review shows the tool still meets its criteria.</p></li>
+</ol>
+</section>
+
+<section aria-labelledby="h-risk">
+<h2 id="h-risk">What can go wrong, and the control that answers it</h2>
+<p class="lead">The AI tool is itself a system that influences quality decisions. These are the risks to write down in its assessment.</p>
+<div class="tw"><table>
+<thead><tr><th>Risk</th><th>What it looks like</th><th>Control</th></tr></thead>
+<tbody>
+<tr><td>Automation bias</td><td>The reviewer accepts every AI suggestion because it looks polished.</td><td>Reviewer must read the source, not only the draft. Track accept, edit and reject rates. Plant known errors to check the reviewer is catching them.</td></tr>
+<tr><td>Wrong but confident output</td><td>A requirement is rated Low that should be High. A cited clause does not exist.</td><td>Risk floors for critical functions, checked by rule. Every citation verified against the source document.</td></tr>
+<tr><td>Different answer each run</td><td>The same input gives a different risk rating tomorrow.</td><td>Repeat runs, report disagreement, and send disagreements to a person.</td></tr>
+<tr><td>Model or prompt changes</td><td>A vendor update changes behaviour after validation.</td><td>Record model and prompt version. Treat a change as a change-control event and re-run the known-answer set.</td></tr>
+<tr><td>Confidential or patient data leaves the company</td><td>Someone pastes real records into a public tool.</td><td>Approved tools only, masked data, and an explicit rule for what may be entered. Patient data stays in approved environments.</td></tr>
+<tr><td>Marking your own homework</td><td>The same AI drafts the content and approves it.</td><td>Approval is by a named person. A second AI is a check, not an approver.</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="h-ex">
+<h2 id="h-ex">One worked example, with measured results</h2>
+<p class="lead">A SharePoint Online migration, rebuilt as a small proof of concept on fictional data: three sites, 100 documents, planted errors and an answer key written before any run. The code, prompts and results are public.</p>
+<div class="kpis">
+<div class="kpi"><div class="n">10 / 10</div><div class="t">Migration issues found by rules</div><p>0 false positives, and 0 of 93 unchanged documents flagged. Rules did the checking, not AI.</p></div>
+<div class="kpi"><div class="n">10 / 11</div><div class="t">Libraries classified as in the key</div><p>3 runs gave identical answers and no GxP library was called non-GxP. The one miss was "unsure", sent to a person. The criteria were not met, and the result is reported as such.</p></div>
+<div class="kpi"><div class="n">9 / 9</div><div class="t">Rule-detectable URS weaknesses</div><p>Vague words, "should", open lists, compound and duplicate requirements, missing topics. 0 false positives.</p></div>
+<div class="kpi"><div class="n">3 of 3</div><div class="t">AI runs met all criteria</div><p>Both judgement-level weaknesses, a paraphrased duplicate and a contradiction, were flagged every time. Risk ratings differed on 3 of 17 requirements.</p></div>
+</div>
+<div class="card">
+<h3>What this does and does not show</h3>
+<ul>
+<li>It shows a method: rules first, AI second, a person decides, criteria written before the run, every run reported.</li>
+<li>The Phase 3 review of 54 items was done by an AI standing in as reviewer, and is labelled that way. It is not evidence of human oversight. The earlier classification review was decided by the author.</li>
+<li>The data is small, clean and synthetic, and one author wrote the keys. It does not show how AI performs on a real validation.</li>
+</ul>
+<p style="margin-top:10px;font-size:.93rem"><a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">View the repository on GitHub</a></p>
+</div>
+</section>
+
+<footer>
+<p>Nutan Majge, Computer System Validation Lead. Frameworks referenced: FDA Computer Software Assurance, GAMP 5, 21 CFR Part 11, EU Annex 11, ISO 13485, ALCOA+. This page is a teaching aid and not regulatory or legal advice. AI inside a medical device or a diagnostic product is a separate regulatory question and is not covered here.</p>
+</footer>
+</main>
+
+<script>
+var DOMAINS={
+ pharma:{name:"Pharma and biotech",systems:"Document management (Veeva Vault, SharePoint), quality events (TrackWise), LIMS, MES, ERP, CTMS, LMS",rules:"GAMP 5, 21 CFR Part 11, EU Annex 11, FDA CSA approach, ALCOA+",care:"Records that support batch release or submissions need the strictest review."},
+ device:{name:"Medical device",systems:"eQMS, complaint handling, ERP, MES, design controls and document systems",rules:"ISO 13485, 21 CFR Part 820 (QMSR), 21 CFR Part 11, ISO/TR 80002-2 for quality-system software, FDA CSA approach",care:"Software used in the quality system is in scope here. AI built into the device itself is a different question."},
+ digital:{name:"Digital health and clinical",systems:"EHR and clinical platforms, EDC and eCOA, CTMS, patient apps, clinical data repositories",rules:"ICH E6 GCP for computerised systems, 21 CFR Part 11, HIPAA where patient data is held, GDPR in the EU",care:"Patient data must never go to an unapproved AI tool. Mask it or keep the work in an approved environment."}
+};
+var CONTROL={h:"Human decides",d:"AI drafts, human reviews",r:"Rules check, human samples"};
+var ACT=[
+ {t:"GxP and risk assessment of a system",fit:"Medium",c:"h",ai:"Reads the system description and proposes a GxP classification and risk level, with reasons and a confidence score.",gain:"Consistent first pass across many systems or sites.",risk:"Confident wrong call on a borderline system.",human:"QA and the system owner make the call. Low confidence and every non-GxP result are reviewed."},
+ {t:"URS and requirements review",fit:"High",c:"d",ai:"Finds vague wording, duplicates, contradictions and missing topics. Rules catch the visible ones, AI the meaning-level ones.",gain:"Weak requirements found before they become untestable tests.",risk:"False flags, or a real conflict missed.",human:"The author confirms or dismisses each finding and rewrites the requirement."},
+ {t:"Traceability matrix and test drafting",fit:"High",c:"d",ai:"Drafts risk ratings and test cases for each requirement, and flags requirements with no test.",gain:"Hours of repetitive drafting removed. Coverage gaps shown early.",risk:"Under-rated critical functions. Plausible but shallow tests.",human:"The validation lead sets the risk and approves every script. Critical functions have a rated floor."},
+ {t:"Data migration verification",fit:"High",c:"r",ai:"A script compares every record, owner, date and version. AI is used only to explain mismatches.",gain:"100% comparison instead of a sample, with results that repeat exactly.",risk:"Rules miss an error type nobody thought of.",human:"A person reviews every exception and samples the passes."},
+ {t:"Reviewing executed test evidence",fit:"Medium",c:"d",ai:"Checks scripts for missing dates, signatures, screenshots and results that do not match expected results.",gain:"Faster, more even first-pass review of large evidence packs.",risk:"Misses a subtle fail the reviewer would have seen.",human:"The reviewer signs the evidence. AI never accepts a result."},
+ {t:"Deviation and CAPA drafting",fit:"Medium",c:"d",ai:"Drafts the description, suggests a probable cause and links similar earlier deviations.",gain:"Clearer first drafts and faster pattern spotting.",risk:"A suggested cause is accepted without investigation.",human:"People assess impact, choose the action and close the record with evidence."},
+ {t:"Change control impact assessment",fit:"Medium",c:"d",ai:"Compares a proposed change with the validated state and suggests what to re-test.",gain:"Fewer overlooked dependencies.",risk:"Re-test scope set too narrow.",human:"The validation lead decides scope and approves the plan."},
+ {t:"Supplier and vendor assessment",fit:"Medium",c:"d",ai:"Summarises questionnaires, audit reports and certificates against your checklist.",gain:"Quick comparison of long supplier documents.",risk:"A summary drops a key limitation.",human:"Quality decides approval and any audit need."},
+ {t:"SOP drafting and gap review against rules",fit:"Medium",c:"d",ai:"Compares a procedure with the clauses of a regulation or standard and lists gaps.",gain:"Quick first gap list.",risk:"Invented or misquoted clauses.",human:"Every cited clause is checked in the source text by the author."},
+ {t:"Periodic review",fit:"Medium",c:"d",ai:"Summarises incidents, changes, access reviews and open deviations since the last review.",gain:"Review packs assembled in hours.",risk:"An important event is left out of the summary.",human:"The owner confirms the pack is complete and concludes on the validated state."},
+ {t:"Inspection and audit preparation",fit:"Medium",c:"d",ai:"Finds and cites the records that answer a likely question.",gain:"Faster retrieval and rehearsal of answers.",risk:"Citing the wrong version of a record.",human:"Staff answer the auditor from the controlled record, not from the AI answer."},
+ {t:"Validation summary report",fit:"Medium",c:"d",ai:"Assembles a draft from the approved RTM, results and deviation log.",gain:"Less copy and paste between records.",risk:"A figure copied wrongly.",human:"The author checks every figure against its source. Approvers sign."},
+ {t:"Approval, signature and release decision",fit:"Low",c:"h",ai:"None. At most it prepares a checklist.",gain:"None sought.",risk:"Accountability would be unclear.",human:"A named person decides and signs. Signatures are never delegated."}
+];
+var st={dom:"pharma",ctl:"all",fit:"all"};
+function el(i){return document.getElementById(i)}
+function seg(id,opts,key){
+  var box=el(id);box.innerHTML="";
+  opts.forEach(function(o){
+    var b=document.createElement("button");b.type="button";b.textContent=o[1];
+    b.setAttribute("aria-pressed",st[key]===o[0]?"true":"false");
+    b.onclick=function(){st[key]=o[0];draw()};box.appendChild(b);
+  });
+}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function draw(){
+  seg("dom",Object.keys(DOMAINS).map(function(k){return [k,DOMAINS[k].name]}),"dom");
+  seg("ctl",[["all","All"],["h","Human decides"],["d","AI drafts"],["r","Rules check"]],"ctl");
+  seg("fit",[["all","All"],["High","High"],["Medium","Medium"],["Low","Low"]],"fit");
+  var d=DOMAINS[st.dom],dm=el("domain");dm.innerHTML="";
+  [["Typical systems",d.systems],["Rules in play",d.rules],["Extra care",d.care]].forEach(function(p){
+    var x=mk("div");x.appendChild(mk("b","",p[0]));x.appendChild(mk("span","",p[1]));dm.appendChild(x)});
+  var n={h:0,d:0,r:0};ACT.forEach(function(a){n[a.c]++});
+  var bar=el("bar");bar.innerHTML="";
+  [["h","s-h"],["d","s-d"],["r","s-r"]].forEach(function(p){
+    var s=mk("i",p[1],n[p[0]]);s.style.flex=n[p[0]]+" 1 0";bar.appendChild(s)});
+  var lg=el("legend");lg.innerHTML="";
+  [["h","l-h"],["d","l-d"],["r","l-r"]].forEach(function(p){
+    var s=mk("span",p[1]);s.appendChild(document.createTextNode(" "));var e=mk("em","",n[p[0]]+" · "+CONTROL[p[0]]);s.appendChild(e);lg.appendChild(s)});
+  var g=el("grid");g.innerHTML="";var shown=0;
+  ACT.forEach(function(a){
+    if(st.ctl!=="all"&&a.c!==st.ctl)return;if(st.fit!=="all"&&a.fit!==st.fit)return;shown++;
+    var c=mk("article","act"),h=mk("header");h.appendChild(mk("h3","",a.t));h.appendChild(mk("span","pill fit-"+a.fit,a.fit+" fit"));c.appendChild(h);
+    c.appendChild(mk("span","pill c-"+a.c,CONTROL[a.c]));
+    var dl=mk("dl");
+    [["What AI does",a.ai],["Benefit",a.gain],["Main risk",a.risk],["Human control",a.human]].forEach(function(p){
+      var w=mk("div");w.appendChild(mk("dt","",p[0]));w.appendChild(mk("dd","",p[1]));dl.appendChild(w)});
+    c.appendChild(dl);g.appendChild(c)});
+  el("empty").hidden=shown>0;
+}
+draw();
+</script>
+</body>
+</html>
