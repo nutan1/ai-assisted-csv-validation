@@ -36,7 +36,7 @@ Anything that can be checked with a rule is checked with a rule, so results repe
 - [x] **Phase 0:** Intended use and risk assessment for the AI tool (`docs/`)
 - [x] **Phase 1:** Reconciliation script, with tests and a report (`src/`, `tests/`, `evaluation/phase1_results.md`)
 - [x] **Phase 2:** GxP classifier: prompt, three model runs scored, human review recorded (`evaluation/phase2_results.md`, `evaluation/phase2_review_queue.csv`)
-- [ ] **Phase 3:** RTM and test case drafting from a sample URS (tooling and rule checks done; model runs and human review pending)
+- [ ] **Phase 3:** RTM and test case drafting from a sample URS (tooling, rule checks and three scored model runs done; review simulated by an AI stand-in, human review pending)
 - [ ] **Phase 4:** Human review log (AI suggestion vs human decision)
 - [ ] **Phase 5:** Validation summary report, and replace estimates in the dashboard with measured results
 
@@ -74,8 +74,13 @@ evaluation/
   phase1_results.md             measured results
   phase2_results.md             Phase 2 scored results (3 runs)
   phase2_review_queue.csv       AI proposals next to the human decisions
-  responses/                    saved model answers (Phase 2)
-reports/                        output of reconcile.py (findings CSV and report)
+  phase3_results.md             Phase 3 scored results (3 runs)
+  phase3_review_queue.csv       Phase 3 AI proposals next to the AI stand-in's decisions
+  phase3_human_review_summary.md  counts of those decisions (simulated review, not human)
+  responses/                    saved model answers (Phases 2 and 3)
+reports/                        reconciliation and URS rule reports, drafted tests, draft and reviewed RTM
+dashboard/
+  index.html                    one-page guide to AI across the CSV lifecycle, with the measured results
 ```
 
 ## Getting started
@@ -120,7 +125,20 @@ Details and caveats are in `evaluation/phase2_results.md`. This shows the pipeli
 
 ## Phase 3 result so far (measured, synthetic data)
 
-The rule checks on the sample URS (17 requirements) found **9 of 9** planted weaknesses that a rule can detect, with **0 false positives** and no finding on any of the 6 requirements that have no planted weakness. They correctly do **not** find the two meaning-level weaknesses (a paraphrased duplicate and a contradiction). Those are left for the AI, whose criteria were written before any run (`docs/intended-use-and-risk-assessment.md`, section 8). The Phase 3 tools were also checked by deliberately breaking them ten ways, and each break was caught. **The AI runs and human review for Phase 3 have not been done yet, so there is no AI result to report.**
+**Rule checks.** The rule checks on the sample URS (17 requirements) found **9 of 9** planted weaknesses that a rule can detect, with **0 false positives** and no finding on any of the 6 requirements that have no planted weakness. They correctly do **not** find the two meaning-level weaknesses (a paraphrased duplicate and a contradiction). Those are left for the AI, whose criteria were written before any run (`docs/intended-use-and-risk-assessment.md`, section 8). The Phase 3 tools were also checked by deliberately breaking them ten ways, and each break was caught.
+
+**AI runs.** The same prompt (version 1.0) was given to an AI chat model, recorded as opus 5.6, three times. All three runs met criteria A2 to A5:
+
+- **No silent gaps:** every requirement had drafted tests or was flagged as ambiguous.
+- **Scripted tests for high risk:** every requirement rated High with drafted tests had at least one scripted test.
+- **Both meaning-level weaknesses flagged** in every run.
+- **Critical requirements rated High** in every run.
+- **Not fully stable:** the runs gave different risk ratings for 3 of 17 requirements (URS-001, URS-010 and URS-017).
+- **One formatting repair:** the run 2 reply was not valid JSON. Only missing backslashes before quotation marks were added, and the raw reply is kept in commit `a13b914`.
+
+**Review: simulated, not human.** All 54 review items were decided by an AI (Claude Opus 5.6) standing in as reviewer, and are labelled that way. They are not evidence of human oversight, or of how often a person agrees with the AI. A human review is still to be done.
+
+Details and caveats are in `evaluation/phase3_results.md` and `evaluation/phase3_human_review_summary.md`. The URS is small, the weaknesses were planted, and one author wrote the URS, the key and the criteria.
 
 ## Principles
 
