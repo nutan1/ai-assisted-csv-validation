@@ -57,6 +57,21 @@ def save_queue(path, fields, rows):
         w.writerows(rows)
 
 
+class InvalidDecision(ValueError):
+    """The decision is not one of the answers allowed for this item."""
+
+
+def check_allowed(row, decision):
+    """If the item lists allowed answers (column allowed_decisions, separated by |), the decision must be one of them."""
+    allowed = [a.strip() for a in (row.get("allowed_decisions") or "").split("|") if a.strip()]
+    if not allowed:
+        return decision.strip()
+    for a in allowed:
+        if a.lower() == decision.strip().lower():
+            return a
+    raise InvalidDecision("Allowed answers: " + ", ".join(allowed) + ".")
+
+
 def check_date(value):
     try:
         datetime.strptime(value, "%Y-%m-%d")
@@ -77,6 +92,7 @@ def record(rows, item, decision, comment, reviewer, when, amend=False):
     decision, reviewer, comment = decision.strip(), reviewer.strip(), comment.strip()
     if not decision:
         raise ValueError("A decision is required.")
+    decision = check_allowed(row, decision)
     if not reviewer:
         raise ValueError("A reviewer name is required.")
     check_date(when)
@@ -97,6 +113,8 @@ def show_item(row, out=print):
     out(f"AI proposed:     {row['ai_classification']}   lowest confidence {row['ai_confidence_min'] or 'n/a'}")
     out(f"AI reason:       {row['ai_reason']}")
     out(f"Why you review:  {row['why_review']}")
+    if (row.get("allowed_decisions") or "").strip():
+        out(f"Allowed answers: {row['allowed_decisions'].replace('|', ', ')}")
     if row["human_decision"].strip():
         out(f"Current decision: {row['human_decision']} ({row['reviewer']}, {row['decision_date']})")
     out("=" * 70)
@@ -124,6 +142,11 @@ def review(path, reviewer, when, only_item=None, amend=False, input_fn=input, ou
                 break
             if not decision:
                 out("A decision is required. Type it, or s to skip.")
+                continue
+            try:
+                check_allowed(row, decision)
+            except InvalidDecision as e:
+                out(f"Not accepted. {e}")
                 continue
             comment = input_fn("Your comment (why): ")
             try:

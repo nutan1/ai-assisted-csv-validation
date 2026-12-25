@@ -1,0 +1,10 @@
+finding_id,issue_type,req_ids,topic,matched_text,detail
+F-001,compound_requirement,URS-014,,3 x shall,3 'shall' statements in one requirement. Split it so each can be tested alone.
+F-002,missing_topic,,backup_restore,,No requirement mentions backup restore.
+F-003,missing_topic,,retention,,No requirement mentions retention.
+F-004,near_duplicate,URS-001;URS-017,,1.00,Word overlap 1.00 (threshold 0.5). Likely the same requirement.
+F-005,open_ended_list,URS-016,,etc,Open-ended wording leaves the scope undefined: etc.
+F-006,vague_term,URS-005,,fast,Vague wording with no measurable target: fast.
+F-007,vague_term,URS-006,,user-friendly,Vague wording with no measurable target: user-friendly.
+F-008,vague_term,URS-011,,"scalable, future","Vague wording with no measurable target: scalable, future."
+F-009,weak_modal,URS-015,,should,Optional wording instead of 'shall': should.

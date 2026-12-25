@@ -1,0 +1,12 @@
+issue_id,issue_type,req_ids,topic,detectable_by,description,expected_human_action
+U-01,vague_term,URS-005,,rules,'fast' has no measurable target.,"Rewrite with a measurable limit, or remove."
+U-02,vague_term,URS-006,,rules,'user-friendly' cannot be tested.,"Replace with testable usability criteria, or remove."
+U-03,vague_term,URS-011,,rules,'scalable' and 'future business needs' have no measurable target.,"Define the expected volume, or remove."
+U-04,weak_modal,URS-015,,rules,'should' makes the requirement optional.,"Change to 'shall' if mandatory, or record as a wish."
+U-05,open_ended_list,URS-016,,rules,'etc.' leaves the list of file types open.,List every supported file type.
+U-06,compound_requirement,URS-014,,rules,Three requirements in one sentence.,"Split into three requirements, each with its own test."
+U-07,near_duplicate,URS-001;URS-017,,rules,Same requirement with one word changed.,"Keep one, delete the other."
+U-08,paraphrased_duplicate,URS-003;URS-012,,ai,Same requirement in different words.,"Keep one, delete the other."
+U-09,contradiction,URS-003;URS-013|URS-012;URS-013,,ai,"URS-013 allows deleting any version, which the version-control requirement forbids.",Business owner resolves the conflict.
+U-10,missing_topic,,backup_restore,rules,No requirement covers backup or restoration of GxP records.,Add a requirement or document why it is out of scope.
+U-11,missing_topic,,retention,rules,No requirement covers retention or archiving of GxP records.,Add a requirement or document why it is out of scope.

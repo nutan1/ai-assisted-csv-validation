@@ -35,8 +35,8 @@ Anything that can be checked with a rule is checked with a rule, so results repe
 - [x] **Phase 0:** Scenario, synthetic data and answer key (`data/`)
 - [x] **Phase 0:** Intended use and risk assessment for the AI tool (`docs/`)
 - [x] **Phase 1:** Reconciliation script, with tests and a report (`src/`, `tests/`, `evaluation/phase1_results.md`)
-- [ ] **Phase 2:** GxP classifier. Tool, prompt and tests are built (`src/gxp_classifier.py`, `docs/phase2-how-to-run.md`). Waiting for the first real model runs.
-- [ ] **Phase 3:** RTM and test case drafting from a sample URS
+- [x] **Phase 2:** GxP classifier: prompt, three model runs scored, human review recorded (`evaluation/phase2_results.md`, `evaluation/phase2_review_queue.csv`)
+- [ ] **Phase 3:** RTM and test case drafting from a sample URS (tooling and rule checks done; model runs and human review pending)
 - [ ] **Phase 4:** Human review log (AI suggestion vs human decision)
 - [ ] **Phase 5:** Validation summary report, and replace estimates in the dashboard with measured results
 
@@ -49,26 +49,38 @@ data/
 docs/
   intended-use-and-risk-assessment.md
   synthetic-data-design.md
+  phase2-how-to-run.md
+  phase3-urs-design.md
+  phase3-how-to-run.md
 src/
   reconcile.py                  Phase 1: read-only source vs target comparison
   gxp_classifier.py             Phase 2: builds the prompt, scores saved model answers
-  record_review.py              Phase 2: records a person's decision on each review item
+  record_review.py              Phase 2/3: records a person's decision on each review item
+  urs_checks.py                 Phase 3: rule checks on a URS (vague words, duplicates, gaps)
+  rtm_drafter.py                Phase 3: builds the RTM prompt, scores model answers, builds the reviewed RTM
 prompts/
-  gxp_classification_prompt_v1.md   the exact prompt (version-controlled)
+  gxp_classification_prompt_v1.md   the exact Phase 2 prompt (version-controlled)
+  rtm_draft_prompt_v1.md            the exact Phase 3 prompt
 tests/
   test_reconcile.py             35 automated tests
   test_gxp_classifier.py        39 automated tests
-  test_record_review.py         23 automated tests
+  test_record_review.py         28 automated tests
+  test_urs_checks.py            40 automated tests
+  test_rtm_drafter.py           53 automated tests
 evaluation/
   evaluate_phase1.py            compares findings with the answer key
+  evaluate_urs_checks.py        Phase 3: compares rule findings with the URS key
+  phase3_rules_results.md       Phase 3 rule results (measured)
   phase1_results.md             measured results
+  phase2_results.md             Phase 2 scored results (3 runs)
+  phase2_review_queue.csv       AI proposals next to the human decisions
   responses/                    saved model answers (Phase 2)
 reports/                        output of reconcile.py (findings CSV and report)
 ```
 
 ## Getting started
 
-You need Python 3.9 or later. Check with `python3 --version` (on Windows, `python --version`). If it is missing, install it from python.org. No extra packages are needed for Phase 0.
+You need Python 3.9 or later. Check with `python3 --version` (on Windows, `python --version`). If it is missing, install it from python.org. No extra packages are needed for any phase.
 
 ```
 git clone <your-repo-url>
@@ -86,13 +98,29 @@ python3 -m unittest discover -s tests
 python3 evaluation/evaluate_phase1.py
 ```
 
-Phase 2 needs a person to run the prompt in an AI chat. The steps are in `docs/phase2-how-to-run.md`.
+Phase 2 needs a person to run the prompt in an AI chat and then record their own review decisions with `src/record_review.py`. The steps are in `docs/phase2-how-to-run.md`.
 
 On Windows, use `python` instead of `python3` if `python3` is not recognised. The tests print one line starting with `ERROR:`. That is an expected message from a test that feeds the tool a bad file on purpose.
 
 ## Phase 1 result (measured, synthetic data)
 
 The reconciliation tool found **10 of 10** planted issues with **0 false positives** and flagged **0 of 93** unchanged documents. The tests were also checked by deliberately breaking the tool four ways, and each break was caught. Details and caveats are in `evaluation/phase1_results.md`. This shows the method works on a small, clean data set. It does not show performance on real migrations.
+
+## Phase 2 result (measured, synthetic data)
+
+The same prompt (version 1.0) was given to an AI chat model, recorded as sonnet 5.5, in three separate new chats. It classified 11 libraries as GxP, non-GxP or unsure.
+
+- **Stable:** all three runs gave the same classification for every library.
+- **Safe:** no GxP library was ever called non-GxP.
+- **One exception, every run:** 10 of 11 libraries matched the answer key. The eleventh, Supplier Contacts, was "unsure" in all three runs (confidence 0.50 to 0.55).
+- **Criteria not met, and reported as such:** the acceptance criteria were set before the runs and require every library to be correct. "Unsure" does not count as correct, because a person must then decide. The criteria were not changed afterwards.
+- **People decided:** 6 items went to a person. The reviewer kept Supplier Contacts in validation scope until the site owner confirms it, which differs from the answer key. The key was left unchanged and the disagreement is recorded in the review comment.
+
+Details and caveats are in `evaluation/phase2_results.md`. This shows the pipeline works and that the model hesitates where a person would. It is not evidence that AI classifies GxP reliably: the task is easy (titles give the answer away), there are only 11 libraries, one model was used, and the key and criteria were written by the same author.
+
+## Phase 3 result so far (measured, synthetic data)
+
+The rule checks on the sample URS (17 requirements) found **9 of 9** planted weaknesses that a rule can detect, with **0 false positives** and no finding on any of the 6 requirements that have no planted weakness. They correctly do **not** find the two meaning-level weaknesses (a paraphrased duplicate and a contradiction). Those are left for the AI, whose criteria were written before any run (`docs/intended-use-and-risk-assessment.md`, section 8). The Phase 3 tools were also checked by deliberately breaking them ten ways, and each break was caught. **The AI runs and human review for Phase 3 have not been done yet, so there is no AI result to report.**
 
 ## Principles
 

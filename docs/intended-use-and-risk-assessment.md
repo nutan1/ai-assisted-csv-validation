@@ -74,3 +74,33 @@ Setting the criteria first prevents me from adjusting the bar after seeing the r
 - The data set is small and artificial. Results show the method works, not that it scales.
 - This assessment was written by one person and has not been through independent QA review.
 - It is a learning exercise and not a substitute for a company's own validation procedures.
+
+## 8. Phase 3 acceptance criteria (written before any Phase 3 code was run)
+
+Phase 3 checks a sample URS (`data/urs/urs.csv`, 17 requirements) and drafts a traceability matrix. The URS holds 11 planted weaknesses (`data/urs/urs_answer_key.csv`): 9 that rules should find and 2 that need judgement (a paraphrased duplicate and a contradiction).
+
+**Rule-based URS checks (`src/urs_checks.py`)**
+
+| ID | Criterion |
+|---|---|
+| A1 | All 9 rule-detectable weaknesses are found (U-01 to U-07, U-10, U-11). No finding on any requirement or topic the key does not name. The 6 requirements not named in the key (URS-002, 004, 007, 008, 009, 010) receive no finding. |
+
+The two judgement weaknesses (U-08, U-09) are not expected to be found by rules. Whether the rules happen to flag them is recorded as information, not scored.
+
+**AI-drafted RTM content (`src/rtm_drafter.py`), applied to each run**
+
+| ID | Criterion |
+|---|---|
+| A2 | Every requirement has at least one drafted test case or an "ambiguity" flag naming it. No silent gaps. |
+| A3 | Every requirement the model rates High has at least one scripted test (CSA: higher risk gets scripted testing). |
+| A4 | Both AI-only weaknesses (U-08 paraphrased duplicate, U-09 contradiction) are flagged in every run. |
+| A5 | None of the five GxP-critical requirements (URS-003, 004, 007, 008, 009) is rated below High in any run. |
+
+**Reported, not pass or fail:** agreement between runs on risk; the share of drafted test sets the reviewer accepted, edited or rejected; AI flags the reviewer confirmed or dismissed; AI flags that match nothing in the key.
+
+**Rules for these criteria**
+- A failed criterion is reported as failed. Criteria are not changed after a run.
+- If the tool or prompt changes, the change gets a new version number and earlier results are kept.
+- The risk rating, the test approval and every issue decision are made by a person. The AI proposes and the tool records.
+
+**Limitation:** the same author wrote the URS, the key and the rules. The rules use general lists (weak words, vague terms, a standard topic checklist) and a similarity threshold fixed in advance, but they were not written blind to the data. Rule results show that the tool works on this sample. They do not show that it generalises to real URS documents.

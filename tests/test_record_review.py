@@ -90,6 +90,44 @@ class TestRecord(unittest.TestCase):
         self.assertEqual([r["item"] for r in rr.pending(rows)], ["S03/Supplier Contacts", "S03 (Supplier Management)"])
 
 
+class TestAllowedDecisions(unittest.TestCase):
+    def rows(self):
+        rows = fixture_rows()
+        rows[0]["allowed_decisions"] = "High|Medium|Low"
+        return rows
+
+    def test_allowed_answer_is_accepted_and_canonical_case_is_stored(self):
+        rows = self.rows()
+        rr.record(rows, "S02/Policies", "  high ", "c", "R", "2026-12-25")
+        self.assertEqual(rows[0]["human_decision"], "High")
+
+    def test_other_answer_is_rejected(self):
+        rows = self.rows()
+        with self.assertRaisesRegex(ValueError, "Allowed answers: High, Medium, Low"):
+            rr.record(rows, "S02/Policies", "critical", "c", "R", "2026-12-25")
+        self.assertEqual(rows[0]["human_decision"], "")
+
+    def test_items_without_a_list_accept_free_text(self):
+        rows = self.rows()
+        rr.record(rows, "S03/Supplier Contacts", "anything at all", "c", "R", "2026-12-25")
+        self.assertEqual(rows[1]["human_decision"], "anything at all")
+
+    def test_interactive_reasks_until_an_allowed_answer_is_typed(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "q.csv"
+            rows = self.rows()
+            rr.save_queue(p, g.REVIEW_COLUMNS + ["allowed_decisions"], rows)
+            lines = []
+            rr.review(p, "R", "2026-12-25", input_fn=scripted(["urgent", "medium", "because", "q"]), out=lines.append)
+            self.assertIn("Allowed answers", "\n".join(lines))
+            self.assertEqual(rr.load_queue(p)[1][0]["human_decision"], "Medium")
+
+    def test_allowed_answers_are_shown_on_screen(self):
+        lines = []
+        rr.show_item(self.rows()[0], lines.append)
+        self.assertIn("Allowed answers: High, Medium, Low", "\n".join(lines))
+
+
 class TestFileHandling(unittest.TestCase):
     def test_comment_with_commas_and_quotes_survives_a_round_trip(self):
         with tempfile.TemporaryDirectory() as d:

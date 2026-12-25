@@ -1,0 +1,6 @@
+req_id,minimum_risk,rationale
+URS-003,High,Loss of version history affects the integrity of GxP records.
+URS-004,High,The audit trail is the basis of attributability.
+URS-007,High,Unauthorised access to regulated records.
+URS-008,High,Electronic signatures carry legal weight under 21 CFR Part 11.
+URS-009,High,Records lost or altered in migration cannot be recovered.

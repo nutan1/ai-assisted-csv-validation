@@ -1,0 +1,18 @@
+req_id,category,requirement_text
+URS-001,Document management,The system shall allow authorised users to upload controlled documents to a GxP library.
+URS-002,Document management,"The system shall require document type, document owner and effective date to be entered before a document can be saved to a GxP library."
+URS-003,Version control,The system shall maintain the version history of every document and prevent standard users from deleting previous versions.
+URS-004,Audit trail,"The system shall keep an audit trail that records the user, the date and time, and the action for every creation, modification and deletion of a document."
+URS-005,Performance,The system shall be fast when users open documents.
+URS-006,Usability,The system shall be user-friendly.
+URS-007,Security,The system shall restrict access to each GxP library to users who belong to an approved access group.
+URS-008,Electronic signature,"The system shall capture the signer's name, the date and time, and the meaning of the signature (review or approval) each time a document is electronically signed."
+URS-009,Data migration,"The system shall retain the metadata and version history of every document migrated from the on-premises sites, with no document lost or altered."
+URS-010,Search,"The system shall allow users to search documents by title, document type and owner."
+URS-011,Scalability,The system shall be scalable to support future business needs.
+URS-012,Version control,The system shall keep every earlier version of a document and stop standard users from removing them.
+URS-013,Document management,The system shall allow users to permanently delete any version of a document.
+URS-014,Reporting,"The system shall display the approval status of each document, shall notify the document owner by email when approval is complete and shall produce a monthly report of documents awaiting approval."
+URS-015,Notifications,The system should notify reviewers by email when a document is assigned to them.
+URS-016,Document management,"The system shall support the file types used in the quality system (PDF, DOCX, XLSX, etc.)."
+URS-017,Document management,The system shall allow authorised users to upload controlled documents into a GxP library.
