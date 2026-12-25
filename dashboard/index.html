@@ -69,6 +69,15 @@ section{margin-top:52px}
 .act dd{margin:0}
 .act>.pill{align-self:flex-start}
 .empty{color:var(--mute);padding:14px 0}
+select{font:inherit;font-size:.9rem;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;max-width:100%}
+select:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.psum{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ai);border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 14px;font-size:.93rem}
+.psum b{font-family:var(--head)}
+.psum .ex{color:var(--hu);font-weight:600}
+.st-Measured{background:var(--good-bg);color:var(--good)}.st-Pilot{background:var(--warn-bg);color:var(--warn)}.st-Planned{background:var(--ai-bg);color:var(--ai)}
+.pnote{border-top:1px dashed var(--line);padding-top:10px;font-size:.9rem}
+.pnote .pill{margin-bottom:6px}
+.pnone{border-top:1px dashed var(--line);padding-top:10px;font-size:.88rem;color:var(--mute)}
 ol.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;counter-reset:st}
 ol.path li{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ai);border-radius:10px;padding:16px 18px;counter-increment:st;display:flex;flex-direction:column;gap:8px;min-width:0}
 ol.path li::before{content:"Stage " counter(st);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600}
@@ -105,12 +114,15 @@ footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:v
 
 <section aria-labelledby="h-act">
 <h2 id="h-act">The validation lifecycle, activity by activity</h2>
-<p class="lead">Pick your setting. The activities stay the same, but the systems, rules and cautions change.</p>
+<p class="lead">Start with the generic view, or pick a project to see which activities apply to it and where each stands. Pick a setting to change the systems, rules and cautions.</p>
 <div class="controls">
+  <div class="grp"><span>Project</span><select id="proj" aria-label="Project"></select></div>
+  <div class="grp" id="scopeGrp" hidden><span>Show</span><div class="seg" id="scope" role="group" aria-label="Scope"></div></div>
   <div class="grp"><span>Setting</span><div class="seg" id="dom" role="group" aria-label="Setting"></div></div>
   <div class="grp"><span>Who controls the outcome</span><div class="seg" id="ctl" role="group" aria-label="Filter by control"></div></div>
   <div class="grp"><span>AI fit</span><div class="seg" id="fit" role="group" aria-label="Filter by AI fit"></div></div>
 </div>
+<div class="psum" id="psum"></div>
 <div class="domain" id="domain"></div>
 <div class="bar" id="bar" aria-hidden="true"></div>
 <div class="legend" id="legend"></div>
@@ -177,21 +189,51 @@ var DOMAINS={
 };
 var CONTROL={h:"Human decides",d:"AI drafts, human reviews",r:"Rules check, human samples"};
 var ACT=[
- {t:"GxP and risk assessment of a system",fit:"Medium",c:"h",ai:"Reads the system description and proposes a GxP classification and risk level, with reasons and a confidence score.",gain:"Consistent first pass across many systems or sites.",risk:"Confident wrong call on a borderline system.",human:"QA and the system owner make the call. Low confidence and every non-GxP result are reviewed."},
- {t:"URS and requirements review",fit:"High",c:"d",ai:"Finds vague wording, duplicates, contradictions and missing topics. Rules catch the visible ones, AI the meaning-level ones.",gain:"Weak requirements found before they become untestable tests.",risk:"False flags, or a real conflict missed.",human:"The author confirms or dismisses each finding and rewrites the requirement."},
- {t:"Traceability matrix and test drafting",fit:"High",c:"d",ai:"Drafts risk ratings and test cases for each requirement, and flags requirements with no test.",gain:"Hours of repetitive drafting removed. Coverage gaps shown early.",risk:"Under-rated critical functions. Plausible but shallow tests.",human:"The validation lead sets the risk and approves every script. Critical functions have a rated floor."},
- {t:"Data migration verification",fit:"High",c:"r",ai:"A script compares every record, owner, date and version. AI is used only to explain mismatches.",gain:"100% comparison instead of a sample, with results that repeat exactly.",risk:"Rules miss an error type nobody thought of.",human:"A person reviews every exception and samples the passes."},
- {t:"Reviewing executed test evidence",fit:"Medium",c:"d",ai:"Checks scripts for missing dates, signatures, screenshots and results that do not match expected results.",gain:"Faster, more even first-pass review of large evidence packs.",risk:"Misses a subtle fail the reviewer would have seen.",human:"The reviewer signs the evidence. AI never accepts a result."},
- {t:"Deviation and CAPA drafting",fit:"Medium",c:"d",ai:"Drafts the description, suggests a probable cause and links similar earlier deviations.",gain:"Clearer first drafts and faster pattern spotting.",risk:"A suggested cause is accepted without investigation.",human:"People assess impact, choose the action and close the record with evidence."},
- {t:"Change control impact assessment",fit:"Medium",c:"d",ai:"Compares a proposed change with the validated state and suggests what to re-test.",gain:"Fewer overlooked dependencies.",risk:"Re-test scope set too narrow.",human:"The validation lead decides scope and approves the plan."},
- {t:"Supplier and vendor assessment",fit:"Medium",c:"d",ai:"Summarises questionnaires, audit reports and certificates against your checklist.",gain:"Quick comparison of long supplier documents.",risk:"A summary drops a key limitation.",human:"Quality decides approval and any audit need."},
- {t:"SOP drafting and gap review against rules",fit:"Medium",c:"d",ai:"Compares a procedure with the clauses of a regulation or standard and lists gaps.",gain:"Quick first gap list.",risk:"Invented or misquoted clauses.",human:"Every cited clause is checked in the source text by the author."},
- {t:"Periodic review",fit:"Medium",c:"d",ai:"Summarises incidents, changes, access reviews and open deviations since the last review.",gain:"Review packs assembled in hours.",risk:"An important event is left out of the summary.",human:"The owner confirms the pack is complete and concludes on the validated state."},
- {t:"Inspection and audit preparation",fit:"Medium",c:"d",ai:"Finds and cites the records that answer a likely question.",gain:"Faster retrieval and rehearsal of answers.",risk:"Citing the wrong version of a record.",human:"Staff answer the auditor from the controlled record, not from the AI answer."},
- {t:"Validation summary report",fit:"Medium",c:"d",ai:"Assembles a draft from the approved RTM, results and deviation log.",gain:"Less copy and paste between records.",risk:"A figure copied wrongly.",human:"The author checks every figure against its source. Approvers sign."},
- {t:"Approval, signature and release decision",fit:"Low",c:"h",ai:"None. At most it prepares a checklist.",gain:"None sought.",risk:"Accountability would be unclear.",human:"A named person decides and signs. Signatures are never delegated."}
+ {k:"gxp",t:"GxP and risk assessment of a system",fit:"Medium",c:"h",ai:"Reads the system description and proposes a GxP classification and risk level, with reasons and a confidence score.",gain:"Consistent first pass across many systems or sites.",risk:"Confident wrong call on a borderline system.",human:"QA and the system owner make the call. Low confidence and every non-GxP result are reviewed."},
+ {k:"urs",t:"URS and requirements review",fit:"High",c:"d",ai:"Finds vague wording, duplicates, contradictions and missing topics. Rules catch the visible ones, AI the meaning-level ones.",gain:"Weak requirements found before they become untestable tests.",risk:"False flags, or a real conflict missed.",human:"The author confirms or dismisses each finding and rewrites the requirement."},
+ {k:"rtm",t:"Traceability matrix and test drafting",fit:"High",c:"d",ai:"Drafts risk ratings and test cases for each requirement, and flags requirements with no test.",gain:"Hours of repetitive drafting removed. Coverage gaps shown early.",risk:"Under-rated critical functions. Plausible but shallow tests.",human:"The validation lead sets the risk and approves every script. Critical functions have a rated floor."},
+ {k:"mig",t:"Data migration verification",fit:"High",c:"r",ai:"A script compares every record, owner, date and version. AI is used only to explain mismatches.",gain:"100% comparison instead of a sample, with results that repeat exactly.",risk:"Rules miss an error type nobody thought of.",human:"A person reviews every exception and samples the passes."},
+ {k:"evid",t:"Reviewing executed test evidence",fit:"Medium",c:"d",ai:"Checks scripts for missing dates, signatures, screenshots and results that do not match expected results.",gain:"Faster, more even first-pass review of large evidence packs.",risk:"Misses a subtle fail the reviewer would have seen.",human:"The reviewer signs the evidence. AI never accepts a result."},
+ {k:"dev",t:"Deviation and CAPA drafting",fit:"Medium",c:"d",ai:"Drafts the description, suggests a probable cause and links similar earlier deviations.",gain:"Clearer first drafts and faster pattern spotting.",risk:"A suggested cause is accepted without investigation.",human:"People assess impact, choose the action and close the record with evidence."},
+ {k:"chg",t:"Change control impact assessment",fit:"Medium",c:"d",ai:"Compares a proposed change with the validated state and suggests what to re-test.",gain:"Fewer overlooked dependencies.",risk:"Re-test scope set too narrow.",human:"The validation lead decides scope and approves the plan."},
+ {k:"sup",t:"Supplier and vendor assessment",fit:"Medium",c:"d",ai:"Summarises questionnaires, audit reports and certificates against your checklist.",gain:"Quick comparison of long supplier documents.",risk:"A summary drops a key limitation.",human:"Quality decides approval and any audit need."},
+ {k:"sop",t:"SOP drafting and gap review against rules",fit:"Medium",c:"d",ai:"Compares a procedure with the clauses of a regulation or standard and lists gaps.",gain:"Quick first gap list.",risk:"Invented or misquoted clauses.",human:"Every cited clause is checked in the source text by the author."},
+ {k:"per",t:"Periodic review",fit:"Medium",c:"d",ai:"Summarises incidents, changes, access reviews and open deviations since the last review.",gain:"Review packs assembled in hours.",risk:"An important event is left out of the summary.",human:"The owner confirms the pack is complete and concludes on the validated state."},
+ {k:"insp",t:"Inspection and audit preparation",fit:"Medium",c:"d",ai:"Finds and cites the records that answer a likely question.",gain:"Faster retrieval and rehearsal of answers.",risk:"Citing the wrong version of a record.",human:"Staff answer the auditor from the controlled record, not from the AI answer."},
+ {k:"vsr",t:"Validation summary report",fit:"Medium",c:"d",ai:"Assembles a draft from the approved RTM, results and deviation log.",gain:"Less copy and paste between records.",risk:"A figure copied wrongly.",human:"The author checks every figure against its source. Approvers sign."},
+ {k:"sign",t:"Approval, signature and release decision",fit:"Low",c:"h",ai:"None. At most it prepares a checklist.",gain:"None sought.",risk:"Accountability would be unclear.",human:"A named person decides and signs. Signatures are never delegated."}
 ];
-var st={dom:"pharma",ctl:"all",fit:"all"};
+var PROJECTS=[
+ {id:"generic",name:"Generic view (no project)",about:"All 13 activities, as a reference for the CSV role."},
+ {id:"sharepoint",name:"SharePoint Online migration (synthetic proof of concept)",domain:"pharma",
+  about:"Three fictional sites and 100 documents, with planted errors and an answer key written before any run. Figures are measured on synthetic data.",
+  items:{
+   gxp:{s:"Measured",n:"10 of 11 libraries matched the key, with identical answers in 3 runs. No GxP library was called non-GxP. The one miss was 'unsure' and went to a person."},
+   urs:{s:"Measured",n:"Rules found 9 of 9 detectable weaknesses with 0 false positives. AI flagged the paraphrased duplicate and the contradiction in all 3 runs."},
+   rtm:{s:"Measured",n:"All criteria met in 3 runs. Risk ratings differed on 3 of 17 requirements. The review was done by an AI stand-in, not a person."},
+   mig:{s:"Measured",n:"Rules found 10 of 10 planted issues, with 0 false positives and 0 of 93 unchanged documents flagged."}}},
+ {id:"lims",name:"LIMS upgrade (example)",domain:"pharma",example:true,
+  about:"An illustrative project to show how the view works. Replace the notes with your own.",
+  items:{
+   gxp:{s:"Planned",n:"Check the new modules against the existing classification before the plan is written."},
+   urs:{s:"Pilot",n:"Run the URS checks on the vendor URS before the first review meeting."},
+   rtm:{s:"Planned",n:"Draft test cases for the changed modules only. Critical results calculations keep a High rating."},
+   evid:{s:"Planned",n:"First-pass completeness check of executed scripts, then reviewer sign-off."},
+   dev:{s:"Planned",n:"Draft deviation descriptions. Root cause stays with the investigator."},
+   chg:{s:"Planned",n:"Suggest re-test scope for each configuration change."},
+   vsr:{s:"Planned",n:"Assemble the draft. The author checks every figure."},
+   sign:{s:"Planned",n:"Stays with named people. Nothing delegated."}}},
+ {id:"eqms",name:"eQMS implementation (example)",domain:"device",example:true,
+  about:"An illustrative project to show how the view works. Replace the notes with your own.",
+  items:{
+   gxp:{s:"Planned",n:"Classify each module by its effect on quality records."},
+   sup:{s:"Pilot",n:"Summarise the vendor questionnaire and audit report against the checklist."},
+   sop:{s:"Planned",n:"Gap-review the complaint handling SOP. Every cited clause is checked in the source."},
+   urs:{s:"Planned",n:"Check requirements for vague wording and missing topics such as backup and retention."},
+   per:{s:"Planned",n:"Set up the periodic review pack template for after go-live."},
+   insp:{s:"Planned",n:"Rehearse likely audit questions using controlled records only."}}}
+];
+var st={proj:"generic",scope:"all",dom:"pharma",ctl:"all",fit:"all"};
 function el(i){return document.getElementById(i)}
 function seg(id,opts,key){
   var box=el(id);box.innerHTML="";
@@ -202,7 +244,32 @@ function seg(id,opts,key){
   });
 }
 function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function curP(){for(var i=0;i<PROJECTS.length;i++)if(PROJECTS[i].id===st.proj)return PROJECTS[i];return PROJECTS[0]}
+function pickProject(id){
+  st.proj=id;var P=curP();
+  if(P.domain)st.dom=P.domain;
+  st.scope=id==="generic"?"all":"in";
+  draw();
+}
 function draw(){
+  var ps=el("proj");
+  if(!ps.options.length){
+    PROJECTS.forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.name;ps.appendChild(o)});
+    ps.onchange=function(){pickProject(ps.value)};
+  }
+  ps.value=st.proj;
+  var P=curP(),isGen=st.proj==="generic";
+  el("scopeGrp").hidden=isGen;
+  if(!isGen)seg("scope",[["in","In this project"],["all","All 13 activities"]],"scope");
+  var sm=el("psum");sm.innerHTML="";
+  var l1=mk("p");l1.appendChild(mk("b","",P.name));
+  if(P.example){l1.appendChild(document.createTextNode(" "));l1.appendChild(mk("span","ex","Example project, not real data."))}
+  sm.appendChild(l1);sm.appendChild(mk("p","",P.about));
+  if(!isGen){
+    var c={Measured:0,Pilot:0,Planned:0},tot=0;
+    Object.keys(P.items).forEach(function(k){tot++;c[P.items[k].s]++});
+    sm.appendChild(mk("p","",tot+" of "+ACT.length+" activities in scope. Measured: "+c.Measured+". Pilot: "+c.Pilot+". Planned: "+c.Planned+"."));
+  }
   seg("dom",Object.keys(DOMAINS).map(function(k){return [k,DOMAINS[k].name]}),"dom");
   seg("ctl",[["all","All"],["h","Human decides"],["d","AI drafts"],["r","Rules check"]],"ctl");
   seg("fit",[["all","All"],["High","High"],["Medium","Medium"],["Low","Low"]],"fit");
@@ -218,13 +285,20 @@ function draw(){
     var s=mk("span",p[1]);s.appendChild(document.createTextNode(" "));var e=mk("em","",n[p[0]]+" · "+CONTROL[p[0]]);s.appendChild(e);lg.appendChild(s)});
   var g=el("grid");g.innerHTML="";var shown=0;
   ACT.forEach(function(a){
+    var it=isGen?null:P.items[a.k];
+    if(!isGen&&st.scope==="in"&&!it)return;
     if(st.ctl!=="all"&&a.c!==st.ctl)return;if(st.fit!=="all"&&a.fit!==st.fit)return;shown++;
     var c=mk("article","act"),h=mk("header");h.appendChild(mk("h3","",a.t));h.appendChild(mk("span","pill fit-"+a.fit,a.fit+" fit"));c.appendChild(h);
     c.appendChild(mk("span","pill c-"+a.c,CONTROL[a.c]));
     var dl=mk("dl");
     [["What AI does",a.ai],["Benefit",a.gain],["Main risk",a.risk],["Human control",a.human]].forEach(function(p){
       var w=mk("div");w.appendChild(mk("dt","",p[0]));w.appendChild(mk("dd","",p[1]));dl.appendChild(w)});
-    c.appendChild(dl);g.appendChild(c)});
+    c.appendChild(dl);
+    if(!isGen){
+      if(it){var pn=mk("div","pnote");pn.appendChild(mk("span","pill st-"+it.s,it.s));pn.appendChild(mk("div","",it.n));c.appendChild(pn)}
+      else c.appendChild(mk("div","pnone","Not covered in this project."));
+    }
+    g.appendChild(c)});
   el("empty").hidden=shown>0;
 }
 draw();
