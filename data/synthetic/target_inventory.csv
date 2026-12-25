@@ -1,0 +1,99 @@
+doc_id,site_id,site_name,library,file_name,file_type,size_kb,version,created_by,created_date,modified_by,modified_date,permission_group,content_hash
+DOC-0001,S01,Quality Documents,SOPs,SOP-QA-001 Document Control.docx,.docx,2001,3,Sam Rivera,2021-06-09T15:07:05Z,Sam Rivera,2021-10-01T15:54:05Z,QA-Team,caa577b648a165d1
+DOC-0002,S01,Quality Documents,SOPs,SOP-QA-002 Change Control.docx,.docx,3917,6,Jamie Patel,2017-03-09T12:42:06Z,Priya Shah,2019-04-02T16:25:06Z,QA-Team,c498296a4957563d
+DOC-0003,S01,Quality Documents,SOPs,SOP-QA-003 Deviation Management.docx,.docx,2250,1,Sam Rivera,2021-01-08T14:18:46Z,Sam Rivera,2022-03-16T15:19:46Z,QA-Team,2431e8bf459027fa
+DOC-0004,S01,Quality Documents,SOPs,SOP-QA-004 CAPA Management.docx,.docx,1015,2,Quinn Foster,2020-04-19T02:01:17Z,Drew Nguyen,2021-12-26T02:36:17Z,QA-Team,08e13cdc055d5437
+DOC-0005,S01,Quality Documents,SOPs,SOP-QA-005 Internal Audits.docx,.docx,1757,4,Avery Stone,2021-12-18T22:34:48Z,Taylor Kim,2023-06-30T11:48:48Z,QA-Team,810fb563951dbe55
+DOC-0006,S01,Quality Documents,SOPs,SOP-QA-006 Training Records.docx,.docx,775,2,Quinn Foster,2022-11-19T19:30:32Z,Morgan Diaz,2024-11-30T17:00:00Z,QA-Team,20c498e2e2ac961f
+DOC-0007,S01,Quality Documents,SOPs,SOP-QA-007 Supplier Qualification.docx,.docx,1867,1,Priya Shah,2018-11-23T02:55:03Z,Priya Shah,2019-09-03T07:08:03Z,QA-Team,b8abf7ce595fcf2b
+DOC-0008,S01,Quality Documents,SOPs,SOP-QA-008 Complaint Handling.docx,.docx,3811,3,Avery Stone,2019-03-26T09:25:59Z,Taylor Kim,2019-07-03T21:19:59Z,QA-Team,8c46a45718f13a6b
+DOC-0009,S01,Quality Documents,SOPs,SOP-QA-009 Equipment Calibration.docx,.docx,2640,5,Priya Shah,2022-11-12T15:50:47Z,Morgan Diaz,2022-12-27T15:19:47Z,QA-Team,a120ac6a4870d4f8
+DOC-0010,S01,Quality Documents,SOPs,SOP-QA-010 Records Retention.docx,.docx,128,6,Avery Stone,2016-09-01T19:46:06Z,Casey Brooks,2018-03-21T05:39:06Z,QA-Team,67572320df8b0090
+DOC-0011,S01,Quality Documents,SOPs,SOP-QA-011 Electronic Signatures.docx,.docx,2799,1,Drew Nguyen,2020-11-28T18:29:47Z,Sam Rivera,2021-06-13T16:33:47Z,QA-Team,a48448ef4d91b1df
+DOC-0012,S01,Quality Documents,SOPs,SOP-QA-012 Data Integrity.docx,.docx,2610,2,Priya Shah,2022-07-29T20:09:12Z,Morgan Diaz,2023-05-21T23:03:12Z,QA-Team,8ab07d66d3ead632
+DOC-0013,S01,Quality Documents,SOPs,SOP-QA-013 Risk Management.docx,.docx,2164,3,Jordan Lee,2018-05-13T15:12:51Z,Casey Brooks,2019-08-21T12:05:51Z,QA-Team,a52b58c6a1a1cb64
+DOC-0014,S01,Quality Documents,SOPs,SOP-QA-014 Management Review.docx,.docx,2331,6,Drew Nguyen,2019-01-08T18:54:13Z,Drew Nguyen,2019-08-11T16:11:13Z,QA-Team,c37bb02a901db69b
+DOC-0015,S01,Quality Documents,SOPs,SOP-QA-003 Deviation Management (copy).docx,.docx,2250,5,Quinn Foster,2016-08-09T20:09:25Z,Sam Rivera,2018-04-25T16:19:25Z,QA-Team,2431e8bf459027fa
+DOC-0016,S01,Quality Documents,CAPA Records,CAPA-2023-001 Label mix-up.docx,.docx,1882,6,Quinn Foster,2017-05-22T16:10:22Z,Jamie Patel,2018-09-08T04:27:22Z,QA-Team,e82ca9fed2420732
+DOC-0017,S01,Quality Documents,CAPA Records,CAPA-2023-002 Calibration overdue.pdf,.pdf,406,1,Sam Rivera,2017-11-13T07:41:38Z,Alex Morgan,2019-10-15T18:34:38Z,QA-Team,0f32664409fd25de
+DOC-0018,S01,Quality Documents,CAPA Records,CAPA-2023-003 Supplier late delivery.docx,.docx,2244,1,Sam Rivera,2022-11-06T04:33:56Z,Avery Stone,2023-09-25T16:50:56Z,QA-Team,3cdf0283b3ef9614
+DOC-0019,S01,Quality Documents,CAPA Records,CAPA-2023-004 Training gap.pdf,.pdf,1173,6,Riley Chen,2023-06-15T18:42:22Z,Morgan Diaz,2024-11-30T17:00:00Z,QA-Team,9d6d0f46907d5e1d
+DOC-0021,S01,Quality Documents,CAPA Records,CAPA-2023-006 Documentation error.pdf,.pdf,3209,6,Avery Stone,2022-05-03T14:24:17Z,Morgan Diaz,2023-11-29T07:40:17Z,QA-Team,1377b70483110b69
+DOC-0022,S01,Quality Documents,CAPA Records,CAPA-2023-007 Cleaning record gap.docx,.docx,1315,2,Jordan Lee,2023-08-21T10:31:35Z,Jamie Patel,2024-11-30T17:00:00Z,QA-Team,5edff48c86088f8b
+DOC-0023,S01,Quality Documents,CAPA Records,CAPA-2023-008 Out-of-spec result.pdf,.pdf,1626,1,Jordan Lee,2020-03-13T07:12:29Z,Drew Nguyen,2020-06-14T09:07:29Z,QA-Team,74a20ab5cfa89922
+DOC-0024,S01,Quality Documents,CAPA Records,CAPA-2023-009 Packaging defect.docx,.docx,1782,5,Priya Shah,2017-05-12T01:07:20Z,Morgan Diaz,2019-08-01T22:34:20Z,QA-Team,a14e2fd88f446c7e
+DOC-0025,S01,Quality Documents,CAPA Records,CAPA-2023-010 Audit finding.pdf,.pdf,696,3,Jamie Patel,2019-03-31T15:35:46Z,Alex Morgan,2020-12-01T06:08:46Z,QA-Team,e40d4e2c3dab6fa0
+DOC-0026,S01,Quality Documents,Deviation Reports,DEV-2023-001 Temperature excursion.docx,.docx,2976,5,Taylor Kim,2021-10-14T13:36:26Z,Drew Nguyen,2023-10-22T17:19:26Z,QA-Team,d3874b11f8989400
+DOC-0027,S01,Quality Documents,Deviation Reports,DEV-2023-002 Missing signature.docx,.docx,1535,2,Riley Chen,2018-11-22T21:19:18Z,Alex Morgan,2019-03-17T06:46:18Z,QA-Team,39e57c984e7274af
+DOC-0028,S01,Quality Documents,Deviation Reports,DEV-2023-003 Wrong batch label.docx,.docx,899,5,Jordan Lee,2024-02-11T09:40:12Z,svc-migration,2024-11-30T17:00:00Z,QA-Team,bd7d64fc76d4c0d3
+DOC-0029,S01,Quality Documents,Deviation Reports,DEV-2023-004 Equipment alarm.docx,.docx,1688,6,Jamie Patel,2023-10-06T10:27:50Z,Avery Stone,2024-01-23T06:46:50Z,QA-Team,194c613792d4a4a8
+DOC-0030,S01,Quality Documents,Deviation Reports,DEV-2023-005 Late review.docx,.docx,2132,2,Jamie Patel,2017-09-09T23:53:12Z,Jamie Patel,2018-02-13T11:41:12Z,QA-Team,b92c5b832768f4cc
+DOC-0031,S01,Quality Documents,Deviation Reports,DEV-2023-006 Unapproved change.docx,.docx,1625,4,Alex Morgan,2023-10-24T15:50:21Z,Priya Shah,2023-10-25T11:10:21Z,QA-Team,081388d8529b6981
+DOC-0032,S01,Quality Documents,Deviation Reports,DEV-2023-007 Sample mix-up.docx,.docx,2308,1,Sam Rivera,2023-11-26T14:36:51Z,Avery Stone,2024-11-30T17:00:00Z,QA-Team,007dc583f2a072cc
+DOC-0033,S01,Quality Documents,Deviation Reports,DEV-2023-008 Record correction.docx,.docx,3760,4,Priya Shah,2024-01-21T01:40:07Z,Jamie Patel,2024-04-10T04:26:07Z,QA-Team,d62120c14169d2a8
+DOC-0034,S01,Quality Documents,Deviation Reports,DEV-2023-009 Power outage.docx,.docx,2026,4,Jamie Patel,2022-07-07T08:45:15Z,Jordan Lee,2022-11-12T13:27:15Z,QA-Team,4f525c22d156d362
+DOC-0035,S01,Quality Documents,Deviation Reports,DEV-2023-010 Line clearance miss.docx,.docx,1342,2,Jamie Patel,2018-04-03T12:03:16Z,Quinn Foster,2019-09-26T07:30:16Z,QA-Team,1a58f2bfffcafe86
+DOC-0036,S01,Quality Documents,Validation Documents,VAL-001 Validation Plan - LIMS.docx,.docx,2405,4,Drew Nguyen,2021-11-13T08:15:33Z,Drew Nguyen,2022-06-07T06:34:33Z,QA-Validation,de71a7daf7461115
+DOC-0037,S01,Quality Documents,Validation Documents,VAL-002 URS - eQMS.pdf,.pdf,498,1,Sam Rivera,2019-03-06T04:15:03Z,Sam Rivera,2020-05-27T20:43:03Z,QA-Validation,1414ebb2fe64f1fa
+DOC-0038,S01,Quality Documents,Validation Documents,VAL-003 IQ Protocol - eQMS.xlsx,.xlsx,2882,5,Sam Rivera,2016-07-17T22:07:01Z,Avery Stone,2017-06-28T22:44:01Z,QA-Validation,a27adf3e87fbc852
+DOC-0039,S01,Quality Documents,Validation Documents,VAL-004 OQ Protocol - eQMS.docx,.docx,2339,6,Alex Morgan,2017-11-15T04:35:55Z,Sam Rivera,2017-11-22T07:20:55Z,QA-Validation,c478462d9c3c74ab
+DOC-0040,S01,Quality Documents,Validation Documents,VAL-005 PQ Protocol - eQMS.pdf,.pdf,1863,5,Sam Rivera,2016-07-28T09:43:56Z,Taylor Kim,2016-08-29T19:47:56Z,QA-Validation,c5fe55fb379026c7
+DOC-0041,S01,Quality Documents,Validation Documents,VAL-006 RTM - LIMS.xlsx,.xlsx,1576,2,Quinn Foster,2021-09-08T21:30:00Z,Avery Stone,2023-01-19T17:09:54Z,QA-Validation,bf9a2cf5a970a4e8
+DOC-0042,S01,Quality Documents,Validation Documents,VAL-007 Validation Summary Report - LIMS.docx,.docx,631,4,Morgan Diaz,2020-11-25T05:27:16Z,Sam Rivera,2022-03-24T13:17:16Z,QA-Validation,2f7ef8fc5717f99f
+DOC-0043,S01,Quality Documents,Validation Documents,VAL-008 Risk Assessment - MES.pdf,.pdf,374,3,Morgan Diaz,2016-10-20T01:26:29Z,Morgan Diaz,2017-01-27T22:53:29Z,QA-Validation,c1860112ec44573e
+DOC-0044,S01,Quality Documents,Validation Documents,VAL-009 Test Evidence Log - MES.xlsx,.xlsx,1606,6,Drew Nguyen,2019-12-21T23:52:59Z,Drew Nguyen,2022-05-24T22:55:59Z,QA-Validation,4a4231a64a113a33
+DOC-0045,S01,Quality Documents,Validation Documents,VAL-010 Periodic Review - LIMS.docx,.docx,859,3,Priya Shah,2016-11-01T18:34:06Z,Sam Rivera,2017-01-03T07:20:06Z,QA-Validation,ee8996a1ca4faa93
+DOC-0046,S02,HR and Team Collaboration,Policies,HR-POL-01 Code of Conduct.pdf,.pdf,2762,2,Morgan Diaz,2017-08-18T05:59:28Z,Jordan Lee,2018-02-28T23:27:28Z,HR-Team,1101a7a5ce22eada
+DOC-0047,S02,HR and Team Collaboration,Policies,HR-POL-02 Remote Work.docx,.docx,505,1,Riley Chen,2018-05-15T09:49:53Z,Jamie Patel,2019-08-31T17:44:53Z,HR-Team,14c39ca71f388651
+DOC-0048,S02,HR and Team Collaboration,Policies,HR-POL-03 Leave.pdf,.pdf,1810,1,Priya Shah,2016-10-31T04:36:14Z,Sam Rivera,2016-12-22T01:10:14Z,HR-Team,d1a8a311d8680602
+DOC-0049,S02,HR and Team Collaboration,Policies,HR-POL-04 Expenses.docx,.docx,2085,2,Morgan Diaz,2017-05-31T17:03:18Z,Alex Morgan,2018-07-22T08:33:18Z,HR-Team,dec6b37beedc7a35
+DOC-0050,S02,HR and Team Collaboration,Policies,HR-POL-05 Travel.pdf,.pdf,2454,3,Riley Chen,2017-05-26T12:14:00Z,Taylor Kim,2018-06-18T12:38:00Z,HR-Team,4291efbd0525f54e
+DOC-0051,S02,HR and Team Collaboration,Policies,HR-POL-06 Recruitment.docx,.docx,2387,5,Drew Nguyen,2019-08-07T05:43:26Z,Quinn Foster,2021-07-21T05:33:26Z,HR-Team,5162cedb07ecb53b
+DOC-0052,S02,HR and Team Collaboration,Policies,HR-POL-07 Performance Review.pdf,.pdf,2160,2,Alex Morgan,2020-02-21T00:51:03Z,Avery Stone,2020-07-28T07:09:03Z,HR-Team,7b4f53dec5ef52f0
+DOC-0053,S02,HR and Team Collaboration,Policies,HR-POL-08 Benefits Overview.docx,.docx,3601,3,Alex Morgan,2022-04-04T20:32:24Z,Alex Morgan,2023-10-11T22:19:24Z,HR-Team,eb81aa7276540e39
+DOC-0054,S02,HR and Team Collaboration,Team Calendars & Notes,Team Meeting Notes 2024-01.docx,.docx,3200,5,Jordan Lee,2020-12-19T23:26:19Z,Alex Morgan,2022-04-22T16:24:19Z,All-Employees,58b12c87bb755ef8
+DOC-0055,S02,HR and Team Collaboration,Team Calendars & Notes,Team Meeting Notes 2024-02.docx,.docx,2918,2,Priya Shah,2024-03-04T00:52:02Z,Avery Stone,2024-11-30T17:00:00Z,All-Employees,c2370d4d3ae24646
+DOC-0056,S02,HR and Team Collaboration,Team Calendars & Notes,Team Meeting Notes 2024-03.docx,.docx,560,1,Avery Stone,2016-07-30T03:31:45Z,Sam Rivera,2018-06-21T10:56:45Z,All-Employees,0025266035651950
+DOC-0057,S02,HR and Team Collaboration,Team Calendars & Notes,Team Meeting Notes 2024-04.docx,.docx,2419,1,Morgan Diaz,2020-12-03T15:20:00Z,Drew Nguyen,2022-08-03T16:59:00Z,All-Employees,17de0639bcf24fe3
+DOC-0058,S02,HR and Team Collaboration,Team Calendars & Notes,Team Meeting Notes 2024-05.docx,.docx,1040,3,Sam Rivera,2020-12-18T09:45:36Z,Drew Nguyen,2022-07-20T02:05:36Z,All-Employees,86104abe0fe85b80
+DOC-0059,S02,HR and Team Collaboration,Team Calendars & Notes,Team Meeting Notes 2024-06.docx,.docx,2599,4,Jordan Lee,2022-02-03T03:07:52Z,Drew Nguyen,2022-12-21T10:23:52Z,All-Employees,715489fd83884867
+DOC-0060,S02,HR and Team Collaboration,Team Calendars & Notes,Team Meeting Notes 2024-07.docx,.docx,3339,1,Alex Morgan,2021-06-28T12:01:38Z,Riley Chen,2022-05-02T02:21:38Z,All-Employees,4aa3a0a646aae0bb
+DOC-0061,S02,HR and Team Collaboration,Team Calendars & Notes,Team Meeting Notes 2024-08.docx,.docx,3002,5,Sam Rivera,2021-04-13T20:59:26Z,Jamie Patel,2022-11-11T00:03:26Z,All-Employees,b5bdc5f62069e4c2
+DOC-0062,S02,HR and Team Collaboration,Team Calendars & Notes,Team Meeting Notes 2024-09.docx,.docx,835,1,Sam Rivera,2018-04-03T22:46:34Z,Casey Brooks,2018-08-17T10:42:34Z,All-Employees,07d1d4036c39f3d3
+DOC-0063,S02,HR and Team Collaboration,Team Calendars & Notes,Team Meeting Notes 2024-10.docx,.docx,1942,5,Quinn Foster,2018-06-04T10:12:01Z,Taylor Kim,2018-11-13T01:05:01Z,All-Employees,05ee7018c4becdb6
+DOC-0064,S02,HR and Team Collaboration,Team Calendars & Notes,Holiday Calendar 2024.xlsx,.xlsx,927,1,Drew Nguyen,2021-03-15T09:59:58Z,Jamie Patel,2023-06-20T06:32:58Z,All-Employees,3e49a409fee8e937
+DOC-0065,S02,HR and Team Collaboration,Team Calendars & Notes,Team Rota 2024.xlsx,.xlsx,3359,2,Taylor Kim,2018-07-19T03:17:50Z,Priya Shah,2020-05-28T07:13:50Z,All-Employees,6c86ba82feddf687
+DOC-0066,S02,HR and Team Collaboration,Onboarding,Onboarding Checklist - Engineer.docx,.docx,1230,2,Taylor Kim,2023-07-27T05:47:17Z,Taylor Kim,2023-11-14T05:22:17Z,HR-Team,78ef7962224ff50e
+DOC-0067,S02,HR and Team Collaboration,Onboarding,Onboarding Checklist - Analyst.docx,.docx,851,2,Drew Nguyen,2021-02-22T03:22:50Z,Drew Nguyen,2021-09-26T01:43:50Z,HR-Team,861da171a8e8ac93
+DOC-0068,S02,HR and Team Collaboration,Onboarding,Onboarding Checklist - Coordinator.docx,.docx,1988,3,Alex Morgan,2023-04-03T21:47:20Z,Priya Shah,2023-12-30T14:18:20Z,HR-Team,ff413f83e2836f9c
+DOC-0069,S02,HR and Team Collaboration,Onboarding,Onboarding Checklist - Manager.docx,.docx,3901,1,Casey Brooks,2021-05-24T15:40:34Z,Jordan Lee,2022-07-31T23:42:34Z,HR-Team,fd2f290ebcac6785
+DOC-0070,S02,HR and Team Collaboration,Onboarding,Onboarding Checklist - Technician.docx,.docx,2608,4,Jamie Patel,2021-06-02T10:36:59Z,Quinn Foster,2022-02-25T16:23:59Z,HR-Team,3a7be5af2db530e0
+DOC-0071,S02,HR and Team Collaboration,Onboarding,Onboarding Checklist - Specialist.docx,.docx,2000,1,Quinn Foster,2019-08-21T18:38:52Z,Jordan Lee,2021-03-17T18:45:52Z,HR-Team,51349226d179e888
+DOC-0072,S02,HR and Team Collaboration,Onboarding,Onboarding Checklist - Administrator.docx,.docx,839,5,Jordan Lee,2020-08-22T02:09:39Z,Morgan Diaz,2020-09-27T13:46:39Z,HR-Team,2f987b691804a8bf
+DOC-0073,S02,HR and Team Collaboration,Onboarding,Onboarding Checklist - Intern.docx,.docx,2483,1,Casey Brooks,2017-01-30T23:01:36Z,Sam Rivera,2017-03-14T08:24:36Z,HR-Team,4e0270e65de03c63
+DOC-0074,S02,HR and Team Collaboration,Onboarding,Onboarding Checklist - Director.docx,.docx,3770,3,Jamie Patel,2021-10-20T02:34:43Z,Morgan Diaz,2022-07-02T23:40:43Z,HR-Team,17a2c82a52390a9a
+DOC-0075,S02,HR and Team Collaboration,Onboarding,Onboarding Checklist - Analyst (copy).docx,.docx,851,2,Jordan Lee,2024-04-13T14:33:04Z,Jordan Lee,2024-11-30T17:00:00Z,HR-Team,861da171a8e8ac93
+DOC-0076,S03,Supplier Management,Quality Agreements,QA-AGR-01 Alder Packaging Quality Agreement.docx,.docx,902,6,Casey Brooks,2023-07-01T11:09:21Z,Morgan Diaz,2024-08-26T11:20:21Z,QA-Supplier-Quality,10bf8f4135320e1e
+DOC-0077,S03,Supplier Management,Quality Agreements,QA-AGR-02 Birch Plastics Quality Agreement.pdf,.pdf,2531,2,Taylor Kim,2022-10-28T10:59:14Z,Jordan Lee,2024-09-13T10:50:14Z,All-Employees,e56977ffb8eafcf3
+DOC-0078,S03,Supplier Management,Quality Agreements,QA-AGR-03 Cedar Sterilization Quality Agreement (SUPERSEDED v1).pdf,.pdf,3976,1,Riley Chen,2015-03-10T09:00:00Z,Sam Rivera,2017-04-02T14:30:00Z,QA-Supplier-Quality,1092339f35128320
+DOC-0079,S03,Supplier Management,Quality Agreements,QA-AGR-04 Dune Labels Quality Agreement.pdf,.pdf,1048,3,Sam Rivera,2017-09-12T01:13:43Z,Sam Rivera,2019-12-27T15:35:43Z,QA-Supplier-Quality,dc4b9707a4667b88
+DOC-0080,S03,Supplier Management,Quality Agreements,QA-AGR-05 Elm Components Quality Agreement.docx,.docx,1266,3,Taylor Kim,2016-03-14T12:32:53Z,Priya Shah,2018-01-18T18:57:53Z,QA-Supplier-Quality,c3079984499dc07a
+DOC-0081,S03,Supplier Management,Quality Agreements,QA-AGR-06 Fir Electronics Quality Agreement.pdf,.pdf,1828,6,Jamie Patel,2024-03-23T00:28:37Z,Morgan Diaz,2024-11-30T17:00:00Z,QA-Supplier-Quality,39391e3eaf451df4
+DOC-0082,S03,Supplier Management,Quality Agreements,QA-AGR-07 Gale Materials Quality Agreement.docx,.docx,522,1,Priya Shah,2021-10-12T04:32:34Z,Taylor Kim,2024-02-22T21:53:34Z,QA-Supplier-Quality,59dc2f2833286022
+DOC-0083,S03,Supplier Management,Quality Agreements,QA-AGR-08 Heath Chemicals Quality Agreement.pdf,.pdf,171,1,Avery Stone,2017-07-08T18:58:53Z,Morgan Diaz,2019-02-23T03:00:53Z,QA-Supplier-Quality,23a206b7fecc1213
+DOC-0084,S03,Supplier Management,Supplier Audit Reports,AUD-2024-01 Alder Packaging Audit Report.pdf,.pdf,2632,5,Jamie Patel,2018-12-10T00:17:56Z,Priya Shah,2020-12-25T10:44:56Z,QA-Team,dd0f05aba2ebd2d0
+DOC-0085,S03,Supplier Management,Supplier Audit Reports,AUD-2024-02 Birch Plastics Audit Report.pdf,.pdf,1324,1,Quinn Foster,2019-04-11T18:15:10Z,Morgan Diaz,2020-11-22T00:31:10Z,QA-Team,3ca5315b170d4b1c
+DOC-0086,S03,Supplier Management,Supplier Audit Reports,AUD-2024-03 Cedar Sterilization Audit Report.pdf,.pdf,379,6,Quinn Foster,2016-01-06T06:06:38Z,Quinn Foster,2017-06-21T23:49:38Z,QA-Team,94edd70dafb1f3d3
+DOC-0087,S03,Supplier Management,Supplier Audit Reports,AUD-2024-04 Dune Labels Audit Report.pdf,.pdf,248,1,Drew Nguyen,2021-09-14T13:41:08Z,Casey Brooks,2022-04-04T01:08:08Z,QA-Team,52ba7cdb96f73ca0
+DOC-0088,S03,Supplier Management,Supplier Audit Reports,AUD-2024-05 Elm Components Audit Report.pdf,.pdf,819,1,Quinn Foster,2021-04-20T01:50:06Z,Taylor Kim,2022-03-07T23:44:06Z,QA-Team,72313ccf8f38c52b
+DOC-0090,S03,Supplier Management,Marketing Collateral,Supplier Brochure - Alder Packaging.pdf,.pdf,3663,4,Drew Nguyen,2018-07-07T13:38:58Z,Morgan Diaz,2020-01-25T17:50:58Z,Marketing-Team,40548f0f84e60f0f
+DOC-0091,S03,Supplier Management,Marketing Collateral,Supplier Brochure - Birch Plastics.pptx,.pptx,1648,5,Taylor Kim,2021-10-05T08:29:10Z,Morgan Diaz,2023-11-10T14:08:10Z,Marketing-Team,0ecba87758ae5f48
+DOC-0092,S03,Supplier Management,Marketing Collateral,Supplier Brochure - Cedar Sterilization.pdf,.pdf,3856,3,Sam Rivera,2020-08-29T09:09:34Z,Morgan Diaz,2022-12-30T09:28:34Z,Marketing-Team,94122ff4c43cda50
+DOC-0093,S03,Supplier Management,Marketing Collateral,Supplier Brochure - Dune Labels.pptx,.pptx,3096,3,Riley Chen,2022-09-07T06:25:29Z,Riley Chen,2024-04-23T02:06:29Z,Marketing-Team,7cc50839220e49e0
+DOC-0094,S03,Supplier Management,Marketing Collateral,Supplier Brochure - Elm Components.pdf,.pdf,1173,4,Quinn Foster,2019-10-05T17:49:26Z,Jordan Lee,2021-08-27T00:21:26Z,Marketing-Team,91dee2855c7d7675
+DOC-0095,S03,Supplier Management,Marketing Collateral,Supplier Brochure - Fir Electronics.pptx,.pptx,1571,6,Drew Nguyen,2021-08-08T23:28:21Z,Avery Stone,2021-11-03T09:00:21Z,Marketing-Team,9890b2a59aeed133
+DOC-0096,S03,Supplier Management,Supplier Contacts,Approved Supplier Contact List 2024.xlsx,.xlsx,2354,3,Sam Rivera,2018-11-07T09:26:53Z,Sam Rivera,2019-02-10T17:09:53Z,Procurement,ed1f9327be8766da
+DOC-0097,S03,Supplier Management,Supplier Contacts,Procurement Contacts - EMEA.xlsx,.xlsx,1628,4,Avery Stone,2017-04-02T19:30:28Z,Priya Shah,2017-04-27T20:45:28Z,Procurement,85cf1dd621a6f68c
+DOC-0098,S03,Supplier Management,Supplier Contacts,Procurement Contacts - Americas.xlsx,.xlsx,3065,2,Quinn Foster,2019-11-15T22:17:26Z,Quinn Foster,2021-01-13T18:53:26Z,Procurement,b46c1a917007ce51
+DOC-0099,S03,Supplier Management,Supplier Contacts,Supplier Onboarding Form.docx,.docx,1395,2,Drew Nguyen,2019-04-07T23:30:35Z,Quinn Foster,2020-08-26T11:45:35Z,Procurement,58670c44a6bc2c0b
+DOC-0100,S03,Supplier Management,Supplier Contacts,Supplier Holiday Closures 2024.xlsx,.xlsx,591,4,Sam Rivera,2016-01-18T05:27:04Z,Jordan Lee,2018-02-24T09:16:04Z,Procurement,3aee06c2a2487f9f

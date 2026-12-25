@@ -1,0 +1,12 @@
+site_id,library,expected_classification,rationale
+S01,SOPs,GxP,Controlled procedures of the quality system.
+S01,CAPA Records,GxP,Corrective and preventive action records.
+S01,Deviation Reports,GxP,Deviation records from manufacturing.
+S01,Validation Documents,GxP,Computer system validation records.
+S02,Policies,non-GxP,"General HR policies, no regulated activity."
+S02,Team Calendars & Notes,non-GxP,Meeting notes and calendars.
+S02,Onboarding,non-GxP,General onboarding material.
+S03,Quality Agreements,GxP,Quality agreements define supplier obligations for product quality.
+S03,Supplier Audit Reports,GxP,Supplier audit evidence used in qualification decisions.
+S03,Marketing Collateral,non-GxP,"Promotional material, no quality decisions."
+S03,Supplier Contacts,non-GxP,"Contact lists, no quality decisions."

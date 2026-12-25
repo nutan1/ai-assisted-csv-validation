@@ -1,0 +1,4 @@
+site_id,site_name,expected_classification,human_decision_required,rationale
+S01,Quality Documents,GxP,no,Every library holds quality system or validation records.
+S02,HR and Team Collaboration,non-GxP,no,No library supports a regulated activity. Still reviewed by a person: a wrong call here removes a site from validation scope.
+S03,Supplier Management,Mixed,yes,Quality agreements and audit reports are GxP. Marketing and contacts are not. A person must decide the split.
