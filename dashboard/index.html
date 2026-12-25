@@ -100,6 +100,45 @@ td:first-child{font-weight:600;width:22%}
 a{color:var(--ai)}
 footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;max-width:80ch}
 @media (prefers-reduced-motion:no-preference){.seg button{transition:background .15s,color .15s}}
+/* Page background: soft colour washes and a faint dot grid, behind everything */
+:root{--w1:rgba(37,125,224,.20);--w2:rgba(0,184,148,.17);--w3:rgba(244,114,48,.13);--dot:rgba(16,28,38,.10);--v-ai:#257de0;--v-hu:#f47230;--v-ru:#00b894;--v-now:#8b99a4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--w1:rgba(51,140,237,.22);--w2:rgba(0,168,136,.16);--w3:rgba(231,102,36,.12);--dot:rgba(230,237,241,.07);--v-ai:#338ced;--v-hu:#e76624;--v-ru:#00a888;--v-now:#7d8f9b}}
+:root[data-theme="dark"]{--w1:rgba(51,140,237,.22);--w2:rgba(0,168,136,.16);--w3:rgba(231,102,36,.12);--dot:rgba(230,237,241,.07);--v-ai:#338ced;--v-hu:#e76624;--v-ru:#00a888;--v-now:#7d8f9b}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/24px 24px,
+  radial-gradient(60vw 60vh at 0% 0%,var(--w1),transparent 70%),
+  radial-gradient(55vw 60vh at 100% 25%,var(--w2),transparent 70%),
+  radial-gradient(70vw 55vh at 45% 105%,var(--w3),transparent 70%)}
+.grp[hidden]{display:none}
+/* Graphs */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0;margin-top:14px}
+.viz .vs{color:var(--mute);font-size:.92rem;margin-top:4px;max-width:75ch}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;margin-bottom:8px}
+.tag.m{background:var(--good-bg);color:var(--good)}.tag.x{background:var(--warn-bg);color:var(--warn)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 6px;font-size:.88rem;color:var(--mute)}
+.keys span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+.vrow{display:grid;grid-template-columns:230px 1fr;gap:6px 18px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.vrow>.nm{font-size:.93rem;font-weight:600;min-width:0}
+.vrow>.nm small{display:block;font-weight:400;color:var(--mute)}
+.vrow label{display:flex;align-items:center;gap:6px;font-weight:400;font-size:.85rem;color:var(--mute);margin-top:4px}
+.vrow input{width:76px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+.plot{border-radius:6px;min-width:0}
+.track{display:flex;align-items:center;gap:2px;height:20px}
+.track+.track{margin-top:4px}
+.track i{display:block;height:18px;background:var(--k);flex:none}
+.track i.end{border-radius:0 4px 4px 0}
+.track b{font-size:.85rem;font-weight:600;margin-left:6px;white-space:nowrap}
+.plot:hover i{filter:brightness(1.08)}
+.plot:focus-visible,.vrow input:focus-visible,.sliders input:focus-visible,summary:focus-visible{outline:3px solid var(--ai);outline-offset:3px}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 28px;margin-top:16px}
+.sliders label{font-size:.92rem;display:block}.sliders output{font-weight:700}
+.sliders input{width:100%;accent-color:var(--v-ai);margin-top:6px}
+.big{font-size:1.9rem;font-weight:700;line-height:1.15;margin-top:16px;font-family:var(--body)}
+.viz details{margin-top:12px;font-size:.9rem}.viz summary{cursor:pointer;color:var(--ai)}
+.viz details .tw{margin-top:8px}.viz details table{min-width:420px}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.86rem;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:260px}
+.tip div::before{content:"";display:inline-block;width:12px;height:3px;margin-right:7px;vertical-align:4px;background:var(--k,transparent)}
+@media (max-width:640px){.vrow{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -109,7 +148,7 @@ footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:v
 <p class="eyebrow">Computer system validation · regulated health industries</p>
 <h1>Where AI helps a validation engineer, and where a person must decide</h1>
 <p class="sub">A working guide to the CSV lifecycle with AI in it: which activities gain the most, which stay with people, and how to move from trying a tool to running one under control.</p>
-<p class="note"><strong>How to read the ratings.</strong> The fit ratings and controls on this page are the author's professional judgement, offered for discussion. They are not industry statistics. The only measured figures are in the last section, from a small proof of concept on synthetic data.</p>
+<p class="note"><strong>How to read the ratings.</strong> The fit ratings and controls on this page are the author's professional judgement, offered for discussion. They are not industry statistics. The figures marked "Measured" come from a small proof of concept on synthetic data. The time calculator uses example numbers that you can change.</p>
 </header>
 
 <section aria-labelledby="h-act">
@@ -128,6 +167,34 @@ footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:v
 <div class="legend" id="legend"></div>
 <div class="grid" id="grid" style="margin-top:18px"></div>
 <p class="empty" id="empty" hidden>No activity matches this filter.</p>
+</section>
+
+<section aria-labelledby="h-gain">
+<h2 id="h-gain">What AI can change: accuracy and time</h2>
+<p class="lead">Accuracy was measured in the proof of concept. Time was not, so the second graph is a calculator for your own numbers.</p>
+<div class="viz">
+<span class="tag m">Measured on synthetic data</span>
+<h3>Rules and AI together found all 11 planted weaknesses in the requirements</h3>
+<p class="vs">Rules alone found 9. The other 2, a reworded duplicate and a contradiction, need an understanding of meaning, and AI flagged both in all 3 runs.</p>
+<div class="keys"><span style="--k:var(--v-ru)">Handled by rules</span><span style="--k:var(--v-ai)">Handled by AI</span><span style="--k:var(--v-hu)">AI unsure, sent to a person</span></div>
+<div id="acc"></div>
+<details><summary>Show as a table</summary><div class="tw"><table><thead><tr><th>Check</th><th>Rules</th><th>AI</th><th>Sent to a person</th><th>Total</th></tr></thead><tbody id="accT"></tbody></table></div></details>
+<p class="vs" style="margin-top:12px"><strong>Limits.</strong> The data is small and the errors were planted. Nobody timed or scored a manual review of the same data, so this does not show that AI is more accurate than a person.</p>
+</div>
+<div class="viz">
+<span class="tag x">Example numbers, not measured</span>
+<h3>Estimate the time AI could save you</h3>
+<p class="vs">Enter your own hours, then move the sliders. Checking AI drafts takes time too, so it is counted.</p>
+<div class="sliders">
+<label>Share of the work AI can draft: <output id="oD"></output><input type="range" id="rD" min="0" max="80" step="5" value="40"></label>
+<label>Time to check a draft, compared with writing it yourself: <output id="oC"></output><input type="range" id="rC" min="10" max="150" step="5" value="50"></label>
+</div>
+<p class="big" id="net" aria-live="polite"></p>
+<p class="vs" id="netS"></p>
+<div class="keys"><span style="--k:var(--v-now)">Today</span><span style="--k:var(--v-hu)">With AI: work you still do</span><span style="--k:var(--v-ai)">With AI: checking its drafts</span></div>
+<div id="tim"></div>
+<details><summary>Show as a table</summary><div class="tw"><table><thead><tr><th>Activity</th><th>Today (h)</th><th>Work you still do (h)</th><th>Checking drafts (h)</th><th>With AI (h)</th></tr></thead><tbody id="timT"></tbody></table></div></details>
+</div>
 </section>
 
 <section aria-labelledby="h-path">
@@ -302,6 +369,73 @@ function draw(){
   el("empty").hidden=shown>0;
 }
 draw();
+/* Graphs. ACC holds measured results: change it only when you have new measurements. TIME holds example hours. */
+var ACC=[
+ {n:"Migration issues found",ru:10,ai:0,hu:0},
+ {n:"Requirement weaknesses found",ru:9,ai:2,hu:0},
+ {n:"Libraries classified as in the key",ru:0,ai:10,hu:1}
+];
+var TIME=[
+ {n:"URS review",h:30},{n:"Traceability matrix and tests",h:80},{n:"Reviewing test evidence",h:40},
+ {n:"Deviation drafting",h:30},{n:"Validation summary report",h:20}
+];
+var tip=mk("div","tip");tip.hidden=true;document.body.appendChild(tip);
+function tipOn(plot,get){
+  function show(x,y){
+    var d=get();tip.innerHTML="";tip.appendChild(mk("strong","",d[0]));
+    d[1].forEach(function(r){var l=mk("div");if(r[2])l.style.setProperty("--k",r[2]);l.appendChild(mk("b","",r[0]));l.appendChild(document.createTextNode(" "+r[1]));tip.appendChild(l)});
+    tip.hidden=false;
+    tip.style.left=Math.max(8,Math.min(x+14,innerWidth-tip.offsetWidth-8))+"px";
+    tip.style.top=(y+16+tip.offsetHeight>innerHeight?Math.max(8,y-tip.offsetHeight-12):y+16)+"px";
+  }
+  plot.tabIndex=0;plot.setAttribute("role","img");
+  plot.onpointermove=function(e){show(e.clientX,e.clientY)};
+  plot.onpointerleave=plot.onblur=function(){tip.hidden=true};
+  plot.onfocus=function(){var r=plot.getBoundingClientRect();show(r.left,r.bottom-10)};
+  plot.onkeydown=function(e){if(e.key==="Escape")tip.hidden=true};
+}
+/* Bars leave 64px free at the right for the number at the tip */
+function track(parts,max,label){
+  var t=mk("div","track"),on=parts.filter(function(p){return p[0]>0});
+  on.forEach(function(p,i){var b=mk("i",i===on.length-1?"end":"");b.style.setProperty("--k",p[1]);b.style.width="calc((100% - 64px) * "+(p[0]/max)+")";t.appendChild(b)});
+  t.appendChild(mk("b","",label));return t;
+}
+function cells(body,vals){var r=mk("tr");vals.forEach(function(v){r.appendChild(mk("td","",v))});body.appendChild(r)}
+function fmt(v){return String(Math.round(v*10)/10)}
+ACC.forEach(function(a){
+  var tot=a.ru+a.ai+a.hu,row=mk("div","vrow"),nm=mk("div","nm",a.n),pl=mk("div","plot"),ok=a.ru+a.ai;
+  nm.appendChild(mk("small","",ok+" of "+tot));
+  pl.appendChild(track([[a.ru,"var(--v-ru)"],[a.ai,"var(--v-ai)"],[a.hu,"var(--v-hu)"]],tot,Math.round(ok/tot*100)+"%"));
+  pl.setAttribute("aria-label",a.n+": rules "+a.ru+", AI "+a.ai+", sent to a person "+a.hu+", total "+tot);
+  tipOn(pl,function(){return [a.n,[[a.ru,"by rules","var(--v-ru)"],[a.ai,"by AI","var(--v-ai)"],[a.hu,"sent to a person","var(--v-hu)"]]]});
+  row.appendChild(nm);row.appendChild(pl);el("acc").appendChild(row);cells(el("accT"),[a.n,a.ru,a.ai,a.hu,tot]);
+});
+TIME.forEach(function(a){
+  var row=mk("div","vrow"),nm=mk("div","nm",a.n),lb=mk("label","","Hours today"),inp=mk("input");
+  inp.type="number";inp.min="0";inp.max="9999";inp.value=a.h;inp.setAttribute("aria-label","Hours today: "+a.n);
+  inp.oninput=function(){a.h=Math.min(9999,Math.max(0,parseFloat(inp.value)||0));calc()};
+  lb.appendChild(inp);nm.appendChild(lb);a.p=mk("div","plot");
+  tipOn(a.p,function(){return [a.n,[[fmt(a.h)+" h","today","var(--v-now)"],[fmt(a.own)+" h","work you still do","var(--v-hu)"],[fmt(a.chk)+" h","checking AI drafts","var(--v-ai)"]]]});
+  row.appendChild(nm);row.appendChild(a.p);el("tim").appendChild(row);
+});
+function calc(){
+  var d=el("rD").value/100,c=el("rC").value/100,now=0,then=0,max=1;
+  el("oD").textContent=el("rD").value+"%";el("oC").textContent=el("rC").value+"%";
+  TIME.forEach(function(a){a.own=a.h*(1-d);a.chk=a.h*d*c;now+=a.h;then+=a.own+a.chk;max=Math.max(max,a.h,a.own+a.chk)});
+  el("timT").innerHTML="";
+  TIME.forEach(function(a){
+    a.p.innerHTML="";
+    a.p.appendChild(track([[a.h,"var(--v-now)"]],max,fmt(a.h)+" h"));
+    a.p.appendChild(track([[a.own,"var(--v-hu)"],[a.chk,"var(--v-ai)"]],max,fmt(a.own+a.chk)+" h"));
+    a.p.setAttribute("aria-label",a.n+": today "+fmt(a.h)+" hours, with AI "+fmt(a.own+a.chk)+" hours, of which "+fmt(a.chk)+" checking drafts");
+    cells(el("timT"),[a.n,fmt(a.h),fmt(a.own),fmt(a.chk),fmt(a.own+a.chk)]);
+  });
+  cells(el("timT"),["Total",fmt(now),fmt(now*(1-d)),fmt(now*d*c),fmt(then)]);
+  var diff=now-then,pc=now?Math.round(Math.abs(diff)/now*100):0;
+  el("net").textContent=Math.abs(diff)<0.05?"No time saved":fmt(Math.abs(diff))+(diff>0?" hours saved":" hours lost")+" ("+pc+"%)";
+  el("netS").textContent="From "+fmt(now)+" to "+fmt(then)+" hours in this estimate."+(diff<-0.05?" Checking the drafts takes longer than writing them yourself.":"");
+}
+el("rD").oninput=el("rC").oninput=calc;calc();
 </script>
 </body>
 </html>
