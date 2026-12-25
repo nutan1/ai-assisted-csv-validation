@@ -52,11 +52,13 @@ docs/
 src/
   reconcile.py                  Phase 1: read-only source vs target comparison
   gxp_classifier.py             Phase 2: builds the prompt, scores saved model answers
+  record_review.py              Phase 2: records a person's decision on each review item
 prompts/
   gxp_classification_prompt_v1.md   the exact prompt (version-controlled)
 tests/
   test_reconcile.py             35 automated tests
   test_gxp_classifier.py        39 automated tests
+  test_record_review.py         23 automated tests
 evaluation/
   evaluate_phase1.py            compares findings with the answer key
   phase1_results.md             measured results

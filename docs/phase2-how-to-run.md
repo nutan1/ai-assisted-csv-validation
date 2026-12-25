@@ -42,7 +42,27 @@ Use the real date you ran it. If the tool prints `ERROR in run1.json`, it names 
 
 **7. Read the results.** Open `evaluation/phase2_results.md`. The command also prints one line per run ending in `criteria MET` or `criteria NOT MET`. The tool exits with code 1 when criteria are not met. That is not a crash.
 
-**8. Act as reviewer.** Open `evaluation/phase2_review_queue.csv` in Excel. For each row, fill **reviewer**, **human_decision**, **decision_date** and **comment**. Do not edit the AI columns. This file is the start of the audit trail for Phase 4.
+**8. Act as reviewer.** You make every decision. No Excel is needed. In Git Bash, from the project folder:
+
+```
+python src/record_review.py --reviewer "Your Name"
+```
+
+For each item it shows what the AI proposed and why a person must look. Type your decision, then your comment, and it saves straight away. Type `s` to skip an item or `q` to quit and carry on later. It never fills in a decision for you, never changes the AI columns, and will not overwrite an earlier decision. To change one on purpose:
+
+```
+python src/record_review.py --reviewer "Your Name" --amend "S03/Supplier Contacts"
+```
+
+The earlier decision stays visible inside the new comment. To see what is still open:
+
+```
+python src/record_review.py --status
+```
+
+If the screen shows no prompt, or the tool seems to hang in Git Bash, run it as `winpty python src/record_review.py --reviewer "Your Name"`. Avoid commas in a comment only if you edit the CSV by hand. The tool handles them correctly.
+
+This file, with the AI's output and your decision side by side, is the start of the audit trail for Phase 4.
 
 **9. Commit.**
 
