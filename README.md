@@ -35,7 +35,7 @@ Anything that can be checked with a rule is checked with a rule, so results repe
 - [x] **Phase 0:** Scenario, synthetic data and answer key (`data/`)
 - [x] **Phase 0:** Intended use and risk assessment for the AI tool (`docs/`)
 - [x] **Phase 1:** Reconciliation script, with tests and a report (`src/`, `tests/`, `evaluation/phase1_results.md`)
-- [ ] **Phase 2:** GxP classifier, accuracy measured against the key
+- [ ] **Phase 2:** GxP classifier. Tool, prompt and tests are built (`src/gxp_classifier.py`, `docs/phase2-how-to-run.md`). Waiting for the first real model runs.
 - [ ] **Phase 3:** RTM and test case drafting from a sample URS
 - [ ] **Phase 4:** Human review log (AI suggestion vs human decision)
 - [ ] **Phase 5:** Validation summary report, and replace estimates in the dashboard with measured results
@@ -51,11 +51,16 @@ docs/
   synthetic-data-design.md
 src/
   reconcile.py                  Phase 1: read-only source vs target comparison
+  gxp_classifier.py             Phase 2: builds the prompt, scores saved model answers
+prompts/
+  gxp_classification_prompt_v1.md   the exact prompt (version-controlled)
 tests/
   test_reconcile.py             35 automated tests
+  test_gxp_classifier.py        39 automated tests
 evaluation/
   evaluate_phase1.py            compares findings with the answer key
   phase1_results.md             measured results
+  responses/                    saved model answers (Phase 2)
 reports/                        output of reconcile.py (findings CSV and report)
 ```
 
@@ -78,6 +83,8 @@ python3 src/reconcile.py
 python3 -m unittest discover -s tests
 python3 evaluation/evaluate_phase1.py
 ```
+
+Phase 2 needs a person to run the prompt in an AI chat. The steps are in `docs/phase2-how-to-run.md`.
 
 On Windows, use `python` instead of `python3` if `python3` is not recognised. The tests print one line starting with `ERROR:`. That is an expected message from a test that feeds the tool a bad file on purpose.
 
