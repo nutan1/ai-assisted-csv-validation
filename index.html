@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nutan Majge | AI-assisted computer system validation</title>
-<meta name="description" content="An interactive risk assessment comparing manual CSV, AI-assisted preparation and CSA thinking, with measured results on synthetic data. By Nutan Majge.">
+<meta name="description" content="Computer System Validation Lead. Try a URS with rules and three AI runs, test how well you catch AI mistakes, and see measured results on invented data.">
 <meta name="author" content="Nutan Majge">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nutan1.github.io/ai-assisted-csv-validation/">
 <meta property="og:title" content="AI in computer system validation: AI drafts, people decide">
-<meta property="og:description" content="An interactive risk assessment comparing manual CSV, AI-assisted preparation and CSA thinking, with measured results on synthetic data. By Nutan Majge.">
+<meta property="og:description" content="Computer System Validation Lead. Try a URS with rules and three AI runs, test how well you catch AI mistakes, and see measured results on invented data.">
 <meta property="og:image" content="https://nutan1.github.io/ai-assisted-csv-validation/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,18 +29,31 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 <style>
 nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(24px,4vw,44px)}nav b{margin-right:auto;font:600 18px Outfit,system-ui,sans-serif}
 nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}nav a[hidden]{display:none}nav a:hover{text-decoration:underline}
-#compare{padding-top:20px}#grid{background:#fff;margin-top:28px;border-radius:6px;overflow:hidden}
+#top{padding-top:20px}#top h1 span{display:inline-block}#top h1{max-width:20ch;font-size:clamp(38px,6.2vw,64px)}#top .lead{font-size:18px;max-width:62ch;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.cta a{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:1px solid var(--ink);border-radius:4px;font-weight:600;text-decoration:none}.cta a[hidden]{display:none}.cta a.go{background:var(--ink);color:#fff}.cta a:hover{text-decoration:underline}
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,44px)}.demos a{display:flex;flex-direction:column;background:#fff;border-radius:6px;padding:20px;text-decoration:none}.demos a:hover b{text-decoration-thickness:3px}.demos h2{font-size:22px}.demos p{margin:8px 0 14px}.demos b{margin-top:auto;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:4px}
+@media(max-width:800px){.demos{grid-template-columns:1fr;gap:14px}}
+#grid{background:#fff;margin-top:28px;border-radius:6px;overflow:hidden}
 #grid th button{font:600 16px/1.35 Inter,system-ui,sans-serif;color:inherit;background:none;border:0;padding:0;min-height:44px;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:4px}
 #grid tr.on>*{background:var(--porg)}#grid td b{display:block}
 </style>
-<header class="sky band" id="compare">
-<nav aria-label="Main"><b>Nutan Majge</b><a href="#compare">Compare</a><a href="#areas">Side by side</a><a href="#workflow">Workflow</a><a href="#limits">AI limits</a><a href="urs-checker/">Try it on a URS</a><a href="#evidence">Evidence</a><a href="#about">About</a><a class="li" hidden target="_blank" rel="noopener">LinkedIn</a></nav>
-<h1>One LIMS risk assessment, three perspectives</h1>
+<header class="sky band" id="top">
+<nav aria-label="Main"><b>Nutan Majge</b><a href="urs-checker/">Try a URS</a><a href="reviewer-test/">Reviewer test</a><a href="#evidence">Results</a><a href="#compare">LIMS example</a><a href="#about">About</a><a class="li" hidden target="_blank" rel="noopener">LinkedIn</a></nav>
+<h1><span>AI drafts.</span> <span>People decide.</span> <span>Both get checked.</span></h1>
+<p class="lead">I am a Computer System Validation Lead with about 11 years in pharma and medical devices. This site shows how I would bring AI into CSV and CSA work with controls. I am looking for CSV, CSA and validation lead roles.</p>
+<p class="cta"><a class="li go" hidden target="_blank" rel="noopener">Contact me on LinkedIn</a><a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">See the code on GitHub</a></p>
+<div class="demos">
+<a href="urs-checker/"><h2>Take a URS through AI</h2><p>Set the rules to your SOP, compare your ratings with three saved AI runs, and make the final decisions.</p><b>Try a URS</b></a>
+<a href="reviewer-test/"><h2>Catch the AI’s mistakes</h2><p>Review 10 AI drafts. Some contain a planted error. See how many you find and what you miss.</p><b>Take the reviewer test</b></a>
+<a href="#evidence"><h2>See what I measured</h2><p>AI classified 10 of 11 libraries correctly. My criteria required all 11, so I reported the test as not met.</p><b>Read the results</b></a></div>
+<p style="margin-top:18px;font-size:14px">Public proof of concept on invented data. Not a validated tool.</p>
+</header>
+
+<section class="pale band" id="compare"><h2>One LIMS risk assessment, three perspectives</h2>
 <p class="lead">Manual CSV gives the structure. AI speeds up the first draft. CSA thinking matches the testing to intended use and risk. People make every risk decision.</p>
-<p class="lead"><b><a href="urs-checker/">Try it on a URS: your rules, three AI runs, your decision</a></b><br><b><a href="reviewer-test/">Reviewer test: can you catch the AI’s mistakes?</a></b></p>
 <table id="grid" class="stack"><thead><tr><th>LIMS function</th><th>Manual CSV score</th><th>AI-assisted preparation</th><th>CSA-informed assurance</th></tr></thead><tbody></tbody></table>
 <p style="margin-top:12px;font-size:14px">Training example for a fictional laboratory, not an approved validation record. All project data on this page is sample data. Select a function to see its assessment. Scores and test choices are examples.</p>
-</header>
+</section>
 
 <style>
 #detail .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}#detail .cols>div{border-top:4px solid var(--sky);padding-top:14px}
