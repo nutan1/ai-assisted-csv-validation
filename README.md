@@ -6,7 +6,7 @@ I have validated systems such as SAP, Veeva Vault, TrackWise and SharePoint Onli
 
 > **Synthetic data only.** Every site, document, name and number here is invented. Nothing comes from a current or former employer. This is a learning and demonstration project, not a validated tool and not for use in a regulated environment.
 
-**Live pages:** [home page](https://nutan1.github.io/ai-assisted-csv-validation/) (one sample LIMS risk assessment seen three ways, plus the measured results from this project) and [dashboard](https://nutan1.github.io/ai-assisted-csv-validation/dashboard/) (where AI helps across the CSV lifecycle).
+**Live pages:** [home page](https://nutan1.github.io/ai-assisted-csv-validation/) (one sample LIMS risk assessment seen three ways, plus the measured results from this project) and [dashboard](https://nutan1.github.io/ai-assisted-csv-validation/dashboard/) (where AI helps across the CSV lifecycle). Also a [URS checker](https://nutan1.github.io/ai-assisted-csv-validation/urs-checker/): choose a sample URS or paste your own, and the Phase 3 rules run in your browser.
 
 ## The scenario
 
@@ -47,6 +47,10 @@ Anything that can be checked with a rule is checked with a rule, so results repe
 ```
 index.html                      website home page (GitHub Pages)
 preview.png                     picture shown when the home page link is shared
+urs-checker/
+  index.html                    page to test a URS against the Phase 3 rules
+  rules.js                      browser version of src/urs_checks.py
+  data.js                       rule word lists and invented sample URS documents
 data/
   generate_synthetic_data.py    builds all data from a fixed seed
   synthetic/                    generated CSV files
@@ -71,6 +75,7 @@ tests/
   test_record_review.py         28 automated tests
   test_urs_checks.py            40 automated tests
   test_rtm_drafter.py           53 automated tests
+  test_urs_checker_page.py      3 automated tests (page data matches the Python rules)
 evaluation/
   evaluate_phase1.py            compares findings with the answer key
   evaluate_urs_checks.py        Phase 3: compares rule findings with the URS key

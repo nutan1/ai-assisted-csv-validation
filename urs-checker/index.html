@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test a URS against validation rules | Nutan Majge</title>
+<meta name="description" content="Choose a sample URS or paste your own, and check it for vague wording, optional verbs, open lists, duplicates and missing topics. Runs in your browser.">
+<meta name="author" content="Nutan Majge">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light;--sky:#4fb3e8;--pale:#e4f3fc;--ink:#10223a;--mute:#475a70;--line:#c3d6e4;--org:#ff7a1a;--porg:#ffe9d9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+h1,h2{font-family:Outfit,"Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px)}p{margin:0}
+.band{padding:clamp(28px,4vw,52px) max(16px,calc((100vw - 1200px)/2),4vw)}.sky{background:var(--sky)}.pale{background:var(--pale)}
+.lead{max-width:66ch;margin-top:12px}.small{font-size:14px;color:var(--mute)}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(20px,3vw,36px)}nav b{margin-right:auto;font:600 18px Outfit,system-ui,sans-serif}
+nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline}
+label{font-weight:600;display:block}
+select,textarea,input[type=file]{display:block;width:100%;margin-top:6px;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:4px;padding:9px 10px}
+textarea{min-height:270px;resize:vertical}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:22px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:46px;padding:8px 20px;border-radius:4px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button.go{background:var(--ink);color:#fff}button:hover{text-decoration:underline}
+#err{margin-top:16px;padding:12px 14px;background:var(--porg);border-radius:4px;font-weight:600}
+[hidden]{display:none!important}
+#gaps{margin-top:24px;padding:16px 18px;background:var(--porg);border-radius:6px}#gaps ul{margin:8px 0 0;padding-left:20px}
+table{border-collapse:collapse;width:100%;margin-top:26px}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line);overflow-wrap:anywhere}thead th{border-top:0;font-size:15px}
+tbody th{white-space:nowrap}tr.hit>*{background:var(--porg)}td p+p{margin-top:8px}
+.rules{margin:18px 0 0;padding-left:20px;max-width:80ch}.rules li{margin-top:8px}
+@media(max-width:700px){.pick{grid-template-columns:1fr}thead{display:none}tbody tr{display:grid;border-top:1px solid var(--line);padding:8px 0}tr.hit{background:var(--porg)}td,th{border:0;padding:4px 12px}}
+</style></head><body>
+<header class="sky band"><nav aria-label="Main"><b>Nutan Majge</b><a href="../">Home</a><a href="../dashboard/">Dashboard</a><a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">GitHub</a></nav>
+<h1>Test a URS against the rules</h1>
+<p class="lead">Choose a sample user requirements specification, or use your own. Fixed rules look for wording that is hard to test. No AI is used here, so the same text always gives the same findings.</p></header>
+
+<main><section class="band pale"><form id="form">
+<div class="pick"><label for="sample">Choose a sample URS<select id="sample"></select></label>
+<label for="file">Or open your own file (CSV or TXT)<input type="file" id="file" accept=".csv,.txt,text/csv,text/plain"></label></div>
+<label for="text">Requirements, one per line</label>
+<textarea id="text" spellcheck="false" aria-describedby="help" placeholder="URS-001 | The system shall ..."></textarea>
+<p class="small" id="help" style="margin-top:8px;max-width:85ch">Edit the text or paste your own. Write each line as “ID | requirement”, or leave out the ID and one is added. A CSV needs the columns req_id and requirement_text. The text stays in your browser and is not uploaded or saved. Even so, follow your company’s rules on confidential documents.</p>
+<div class="act"><button class="go" type="submit">Check this URS</button><button type="button" id="clear">Clear</button></div>
+<p id="err" role="alert" hidden></p></form></section>
+
+<section class="band" id="results" hidden><h2 id="sum" tabindex="-1"></h2><p class="lead" id="sub"></p>
+<div id="gaps" hidden><b>Expected topics that no requirement mentions</b><ul></ul></div>
+<table><thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Findings</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="act"><button type="button" id="save">Download findings (CSV)</button></div></section>
+
+<section class="band pale"><h2>What the rules check</h2><ul class="rules">
+<li><b>Vague wording</b> with nothing to measure, such as “fast” or “user-friendly”.</li>
+<li><b>Optional verbs</b> such as “should” or “may”, or no “shall” at all.</li>
+<li><b>Open-ended lists</b> such as “etc.” or “and/or”.</li>
+<li><b>Several requirements in one</b>, shown by more than one “shall”.</li>
+<li><b>Near-copies</b>, where at least half of the main words match.</li>
+<li><b>Missing topics:</b> audit trail, electronic signature, access, version control, data migration, backup and retention. This list was written for a GxP document system, so a gap may not matter for another type of system.</li></ul>
+<h2 style="margin-top:36px">What they cannot tell you</h2>
+<p class="lead">Rules do not understand meaning. They miss contradictions and the same requirement written in different words, and they can flag wording that is fine in context. No findings does not mean the URS is complete, correct or approved. A qualified person reviews every finding.</p>
+<p class="small" style="margin-top:18px;max-width:80ch">All sample requirements are invented. This is a teaching tool, not a validated one, and not regulatory advice. The rules match the <a href="https://github.com/nutan1/ai-assisted-csv-validation/blob/main/src/urs_checks.py" target="_blank" rel="noopener">Python checker in the project</a>.</p></section></main>
+
+<script src="data.js"></script><script src="rules.js"></script>
+<script>{
+const $=i=>document.getElementById(i),D=window.URS_DATA,U=window.URSRules,MAX=1000;
+const NAMES={vague_term:'Vague wording',weak_modal:'Optional verb',open_ended_list:'Open-ended list',compound_requirement:'Several requirements in one',near_duplicate:'Near-copy',no_mandatory_verb:'No “shall”',empty_requirement:'Empty requirement'};
+const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e};
+let last=[];
+const fail=m=>{$('err').textContent=m;$('err').hidden=!m;if(m)$('results').hidden=true};
+D.samples.forEach(s=>$('sample').add(new Option(s.name,s.id)));$('sample').add(new Option('My own text',''));
+function check(focus){
+ let rows;fail('');
+ try{rows=U.fromText($('text').value);if(!rows.length)throw Error('Add at least one requirement first.');if(rows.length>MAX)throw Error(`This page checks up to ${MAX} requirements at a time. This text has ${rows.length}.`)}catch(e){fail(e.message);return}
+ last=U.runChecks(rows,D.rules);
+ const by=new Map(rows.map(r=>[r.req_id,[]])),gaps=last.filter(f=>f.issue_type==='missing_topic');
+ // Look IDs up by exact match so an ID that contains a semicolon still works.
+ last.filter(f=>f.issue_type!=='missing_topic').forEach(f=>{if(by.has(f.req_ids))by.get(f.req_ids).push(f);else rows.forEach(r=>{if(f.req_ids.startsWith(r.req_id+';')||f.req_ids.endsWith(';'+r.req_id))by.get(r.req_id).push(f)})});
+ const hit=[...by.values()].filter(a=>a.length).length,n=last.length,pl=(c,w)=>`${c} ${w}${c===1?'':'s'}`;
+ $('sum').textContent=n?`${pl(n,'finding')} to review`:'No findings from these rules';
+ $('sub').textContent=`${pl(rows.length,'requirement')} checked. ${hit} with wording to review, ${pl(gaps.length,'missing topic')}.`+(n?'':' A person still needs to review the URS.');
+ $('gaps').hidden=!gaps.length;$('gaps').querySelector('ul').replaceChildren(...gaps.map(g=>el('li',g.topic.replace(/_/g,' '))));
+ $('rows').replaceChildren(...rows.map(r=>{const fs=by.get(r.req_id),tr=el('tr',null,fs.length?'hit':''),id=el('th',r.req_id),td=el('td');id.scope='row';
+  if(!fs.length)td.textContent='No findings';
+  fs.forEach(f=>{const p=el('p');p.append(el('b',NAMES[f.issue_type]+(f.issue_type==='near_duplicate'?` (${f.req_ids.split(';').join(' and ')})`:'')+'. '),f.detail);td.append(p)});
+  tr.append(id,el('td',r.requirement_text||'(empty)'),td);return tr}));
+ $('save').hidden=!n;$('results').hidden=false;
+ if(focus){$('sum').focus({preventScroll:true});$('results').scrollIntoView({block:'start'})}
+}
+const load=id=>{const s=D.samples.find(x=>x.id===id);$('text').value=s?U.toText(s.rows):'';$('file').value='';fail('');if(s)check(false);else{$('results').hidden=true;$('text').focus()}};
+$('sample').addEventListener('change',e=>load(e.target.value));
+$('clear').addEventListener('click',()=>{$('sample').value='';load('')});
+$('text').addEventListener('input',()=>{$('sample').value='';$('results').hidden=true;fail('')});
+$('form').addEventListener('submit',e=>{e.preventDefault();check(true)});
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('sample').value='';$('results').hidden=true;
+ try{if(!/\.(csv|txt)$/i.test(f.name))throw Error('Use a CSV or TXT file. From Word or Excel, copy and paste the requirements, or save as CSV first.');if(f.size>1e6)throw Error('This file is larger than 1 MB. Try a smaller one.');
+ const t=await f.text();$('text').value=/\.csv$/i.test(f.name)?U.toText(U.fromCsv(t)):t;check(true)}catch(x){fail(x.message)}});
+$('save').addEventListener('click',()=>{const c=['finding_id','issue_type','req_ids','topic','matched_text','detail'],q=v=>{v=String(v);if(/^[=+\-@\t]/.test(v))v="'"+v;return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const a=el('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+[c,...last.map(f=>c.map(k=>f[k]))].map(r=>r.map(q).join(',')).join('\r\n')+'\r\n'],{type:'text/csv'}));a.download='urs_rule_findings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+load(D.samples[0].id);
+}</script></body></html>
