@@ -14,55 +14,41 @@
 <meta property="og:image" content="https://nutan1.github.io/ai-assisted-csv-validation/dashboard/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Where AI helps a validation engineer, and where a person must decide. Nutan Majge, Computer System Validation Lead.">
+<meta property="og:image:alt" content="Where AI helps a validation engineer, and where a person must decide. By Nutan Majge.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An interactive guide for computer system validation (CSV) engineers on where AI helps across the validation lifecycle, where a person must decide, and how to move from learning to operating AI safely. Switch between pharma, medical device and digital health views. Includes a four-stage transition path, a risk and control table, and measured results from a small synthetic proof of concept. Also known as CSA, GxP, GAMP 5, AI in regulated validation.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
 <style>
-/* Layout: one column, summary first, then filterable activity cards, transition path, risks, worked example.
-   Palette: cool paper ground, ink, blue for AI work, rust for human decisions, teal for rule checks. */
-:root{
-  --bg:#f2f5f7;--card:#ffffff;--ink:#101c26;--mute:#4f616e;--line:#d5dde3;
-  --ai:#1f4e8c;--ai-bg:#e3ecf8;
-  --hu:#9a4a0b;--hu-bg:#fbebda;
-  --ru:#0b6b63;--ru-bg:#dff1ee;
-  --good:#1b6b3a;--warn:#8a5a00;--bad:#9b2c2c;
-  --good-bg:#e1f3e7;--warn-bg:#fbf0d0;--bad-bg:#f8e2e2;
-  --head:"Space Grotesk","Segoe UI",system-ui,sans-serif;
-  --body:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e171e;--card:#16222b;--ink:#e6edf1;--mute:#9bb0bc;--line:#2a3b46;
-  --ai:#8db4ee;--ai-bg:#182a45;--hu:#f0a766;--hu-bg:#3b2814;--ru:#59c4b8;--ru-bg:#11332f;
-  --good:#6fcf92;--warn:#f0c15a;--bad:#f09090;--good-bg:#12331f;--warn-bg:#3a2e0e;--bad-bg:#3d1b1b;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e171e;--card:#16222b;--ink:#e6edf1;--mute:#9bb0bc;--line:#2a3b46;
-  --ai:#8db4ee;--ai-bg:#182a45;--hu:#f0a766;--hu-bg:#3b2814;--ru:#59c4b8;--ru-bg:#11332f;
-  --good:#6fcf92;--warn:#f0c15a;--bad:#f09090;--good-bg:#12331f;--warn-bg:#3a2e0e;--bad-bg:#3d1b1b;color-scheme:dark}
+/* Same look as the home page: sky header, white and pale bands, Outfit headings.
+   Blue marks AI work, orange human decisions, teal rule checks. */
+:root{color-scheme:light;
+  --sky:#4fb3e8;--pale:#e4f3fc;--bg:#fff;--card:#fff;--ink:#10223a;--mute:#475a70;--line:#c3d6e4;
+  --ai:#1f4e8c;--ai-bg:#e4f3fc;--hu:#8f430a;--hu-bg:#ffe9d9;--ru:#0b6b63;--ru-bg:#dff1ee;
+  --good:#1b6b3a;--warn:#7a5000;--bad:#9b2c2c;--good-bg:#e1f3e7;--warn-bg:#fbf0d0;--bad-bg:#f8e2e2;
+  --v-ai:#257de0;--v-hu:#f47230;--v-ru:#00b894;--v-now:#8b99a4;
+  --head:Outfit,"Segoe UI",system-ui,sans-serif;--body:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
-  padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-main{max-width:1060px;margin:0 auto}
-h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0;text-wrap:balance}
-h1{font-size:clamp(1.8rem,4.6vw,2.7rem);max-width:20ch}
-h2{font-size:1.45rem}
-h3{font-size:1.02rem}
+html{scroll-padding-top:16px}body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+.band{padding:clamp(32px,5vw,60px) max(16px,calc((100vw - 1200px)/2),4vw)}.sky{background:var(--sky);padding-top:20px}.pale{background:var(--pale)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(24px,4vw,44px)}nav b{margin-right:auto;font:600 18px var(--head)}nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3.6vw,36px)}
+h3{font-size:19px}
 p{margin:0}
-section{margin-top:52px}
-.sub{color:var(--mute);max-width:64ch;margin-top:12px}
-.lead{color:var(--mute);max-width:70ch;margin:8px 0 18px}
-.note{margin-top:18px;padding:12px 16px;border-left:4px solid var(--hu);background:var(--hu-bg);border-radius:0 8px 8px 0;font-size:.93rem;max-width:80ch}
-.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:10px}
+.sub{font-size:18px;max-width:62ch;margin-top:16px}
+.lead{max-width:66ch;margin:12px 0 22px}
+.note{margin-top:24px;padding:14px 18px;background:#fff;border-radius:6px;font-size:15px;max-width:85ch}
 .controls{display:flex;flex-wrap:wrap;gap:18px 28px;margin:6px 0 18px}
 .grp{display:flex;flex-direction:column;gap:6px;min-width:0}
-.grp>span{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.grp>span{font-size:14px;color:var(--mute);font-weight:600}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{font:inherit;font-size:.9rem;padding:7px 13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.seg button{font:inherit;font-size:.9rem;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:4px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.seg button:focus-visible,a:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
-.domain{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 24px}
+.seg button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.domain{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 24px}
 .domain div{min-width:0}
-.domain b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.domain b{display:block;font-size:14px;color:var(--mute);margin-bottom:3px}
 .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:16px 0 8px;border:1px solid var(--line)}
 .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;font-size:.85rem;min-width:0}
 .bar .s-h{background:var(--hu-bg);color:var(--hu)}.bar .s-d{background:var(--ai-bg);color:var(--ai)}.bar .s-r{background:var(--ru-bg);color:var(--ru)}
@@ -71,19 +57,19 @@ section{margin-top:52px}
 .legend .l-h{color:var(--hu)}.legend .l-d{color:var(--ai)}.legend .l-r{color:var(--ru)}
 .legend em{font-style:normal;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
-.act{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.act{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .act header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap}
 .fit-High{background:var(--good-bg);color:var(--good)}.fit-Medium{background:var(--warn-bg);color:var(--warn)}.fit-Low{background:var(--bad-bg);color:var(--bad)}
 .c-h{background:var(--hu-bg);color:var(--hu)}.c-d{background:var(--ai-bg);color:var(--ai)}.c-r{background:var(--ru-bg);color:var(--ru)}
 .act dl{margin:0;display:grid;gap:7px;font-size:.92rem}
-.act dt{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.act dt{font-size:14px;color:var(--mute);font-weight:600}
 .act dd{margin:0}
 .act>.pill{align-self:flex-start}
 .empty{color:var(--mute);padding:14px 0}
-select{font:inherit;font-size:.9rem;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;max-width:100%}
-select:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
-.psum{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ai);border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 14px;font-size:.93rem}
+select{font:inherit;font-size:.9rem;min-height:44px;padding:8px 12px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:4px;max-width:100%}
+select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.psum{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 14px;font-size:.93rem}
 .psum b{font-family:var(--head)}
 .psum .ex{color:var(--hu);font-weight:600}
 .st-Measured{background:var(--good-bg);color:var(--good)}.st-Pilot{background:var(--warn-bg);color:var(--warn)}.st-Planned{background:var(--ai-bg);color:var(--ai)}
@@ -91,42 +77,32 @@ select:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
 .pnote .pill{margin-bottom:6px}
 .pnone{border-top:1px dashed var(--line);padding-top:10px;font-size:.88rem;color:var(--mute)}
 ol.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;counter-reset:st}
-ol.path li{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ai);border-radius:10px;padding:16px 18px;counter-increment:st;display:flex;flex-direction:column;gap:8px;min-width:0}
-ol.path li::before{content:"Stage " counter(st);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600}
+ol.path li{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--sky);border-radius:6px;padding:16px 18px;counter-increment:st;display:flex;flex-direction:column;gap:8px;min-width:0}
+ol.path li::before{content:"Stage " counter(st);font-size:13px;color:var(--mute);font-weight:600}
 ol.path p{font-size:.92rem}
 ol.path .exit{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:.88rem;color:var(--mute)}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
 th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
-th{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);background:var(--bg)}
+th{font-size:14px;color:var(--mute);background:var(--bg)}
 tr:last-child td{border-bottom:0}
 td:first-child{font-weight:600;width:22%}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;min-width:0}
 .card ul{margin:8px 0 0;padding-left:18px;font-size:.93rem}.card li{margin:4px 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin-bottom:14px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
-.kpi .n{font-family:var(--head);font-size:1.9rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;min-width:0}
+.kpi .n{font-family:var(--head);font-size:40px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
 .kpi .t{font-weight:600;margin-top:4px}
 .kpi p{font-size:.88rem;color:var(--mute);margin-top:6px}
-a{color:var(--ai)}
-footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;max-width:80ch}
+a{color:inherit;text-underline-offset:3px}
+footer p{font-size:14px;max-width:85ch}footer p+p{margin-top:12px}
 @media (prefers-reduced-motion:no-preference){.seg button{transition:background .15s,color .15s}}
-/* Page background: soft colour washes and a faint dot grid, behind everything */
-:root{--w1:rgba(37,125,224,.20);--w2:rgba(0,184,148,.17);--w3:rgba(244,114,48,.13);--dot:rgba(16,28,38,.10);--v-ai:#257de0;--v-hu:#f47230;--v-ru:#00b894;--v-now:#8b99a4}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--w1:rgba(51,140,237,.22);--w2:rgba(0,168,136,.16);--w3:rgba(231,102,36,.12);--dot:rgba(230,237,241,.07);--v-ai:#338ced;--v-hu:#e76624;--v-ru:#00a888;--v-now:#7d8f9b}}
-:root[data-theme="dark"]{--w1:rgba(51,140,237,.22);--w2:rgba(0,168,136,.16);--w3:rgba(231,102,36,.12);--dot:rgba(230,237,241,.07);--v-ai:#338ced;--v-hu:#e76624;--v-ru:#00a888;--v-now:#7d8f9b}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/24px 24px,
-  radial-gradient(60vw 60vh at 0% 0%,var(--w1),transparent 70%),
-  radial-gradient(55vw 60vh at 100% 25%,var(--w2),transparent 70%),
-  radial-gradient(70vw 55vh at 45% 105%,var(--w3),transparent 70%)}
 .grp[hidden]{display:none}
-.by{margin-top:14px;color:var(--mute)}.by strong{color:var(--ink)}
 /* Graphs */
-.viz{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0;margin-top:14px}
+.viz{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;min-width:0;margin-top:14px}
 .viz .vs{color:var(--mute);font-size:.92rem;margin-top:4px;max-width:75ch}
-.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;margin-bottom:8px}
+.tag{display:inline-block;padding:2px 9px;border-radius:4px;font-size:13px;font-weight:600;margin-bottom:8px}
 .tag.m{background:var(--good-bg);color:var(--good)}.tag.x{background:var(--warn-bg);color:var(--warn)}
 .keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 6px;font-size:.88rem;color:var(--mute)}
 .keys span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--k)}
@@ -142,11 +118,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .track i.end{border-radius:0 4px 4px 0}
 .track b{font-size:.85rem;font-weight:600;margin-left:6px;white-space:nowrap}
 .plot:hover i{filter:brightness(1.08)}
-.plot:focus-visible,.vrow input:focus-visible,.sliders input:focus-visible,summary:focus-visible{outline:3px solid var(--ai);outline-offset:3px}
+.plot:focus-visible,.vrow input:focus-visible,.sliders input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 28px;margin-top:16px}
-.sliders label{font-size:.92rem;display:block}.sliders output{font-weight:700}
+.sliders label{font-size:.92rem;display:block}.sliders output{font-weight:600}
 .sliders input{width:100%;accent-color:var(--v-ai);margin-top:6px}
-.big{font-size:1.9rem;font-weight:700;line-height:1.15;margin-top:16px;font-family:var(--body)}
+.big{font-size:1.9rem;font-weight:600;line-height:1.15;margin-top:16px;font-family:var(--head)}
 .viz details{margin-top:12px;font-size:.9rem}.viz summary{cursor:pointer;color:var(--ai)}
 .viz details .tw{margin-top:8px}.viz details table{min-width:420px}
 .tip{position:fixed;z-index:9;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.86rem;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:260px}
@@ -156,16 +132,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 </head>
 <body>
-<main>
-<header>
-<p class="eyebrow">Computer system validation · regulated health industries</p>
+<header class="sky band">
+<nav aria-label="Main"><b>Nutan Majge</b><a href="../">Home</a><a href="../urs-checker/">Try a URS</a><a href="../reviewer-test/">Reviewer test</a><a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/nutan-majge-37aa2b207/" target="_blank" rel="noopener">LinkedIn</a></nav>
 <h1>Where AI helps a validation engineer, and where a person must decide</h1>
-<p class="by">By <strong>Nutan Majge</strong> · Computer System Validation Lead · <a href="https://github.com/nutan1" target="_blank" rel="noopener">GitHub</a></p>
 <p class="sub">A working guide to the CSV lifecycle with AI in it: which activities gain the most, which stay with people, and how to move from trying a tool to running one under control.</p>
-<p class="note"><strong>How to read the ratings.</strong> The fit ratings and controls on this page are the author's professional judgement, offered for discussion. They are not industry statistics. The figures marked "Measured" come from a small proof of concept on synthetic data. The time calculator uses example numbers that you can change.</p>
+<p class="note"><strong>How to read the ratings.</strong> The fit ratings and controls are my professional judgement, offered for discussion. They are not industry statistics. Figures marked “Measured” come from a small proof of concept on synthetic data. The time calculator uses example numbers that you can change.</p>
 </header>
+<main>
 
-<section aria-labelledby="h-act">
+<section class="band" aria-labelledby="h-act">
 <h2 id="h-act">The validation lifecycle, activity by activity</h2>
 <p class="lead">Start with the generic view, or pick a project to see which activities apply to it and where each stands. Pick a setting to change the systems, rules and cautions.</p>
 <div class="controls">
@@ -183,7 +158,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <p class="empty" id="empty" hidden>No activity matches this filter.</p>
 </section>
 
-<section aria-labelledby="h-gain">
+<section class="band pale" aria-labelledby="h-gain">
 <h2 id="h-gain">What AI can change: accuracy and time</h2>
 <p class="lead">Accuracy was measured in the proof of concept. Time was not, so the second graph is a calculator for your own numbers.</p>
 <div class="viz">
@@ -211,7 +186,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </div>
 </section>
 
-<section aria-labelledby="h-path">
+<section class="band" aria-labelledby="h-path">
 <h2 id="h-path">How to move from trying AI to running it</h2>
 <p class="lead">Each stage ends with evidence you can show a quality reviewer. Do not skip to the last stage.</p>
 <ol class="path">
@@ -222,22 +197,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </ol>
 </section>
 
-<section aria-labelledby="h-risk">
+<section class="band pale" aria-labelledby="h-risk">
 <h2 id="h-risk">What can go wrong, and the control that answers it</h2>
 <p class="lead">The AI tool is itself a system that influences quality decisions. These are the risks to write down in its assessment.</p>
 <div class="tw"><table>
 <thead><tr><th>Risk</th><th>What it looks like</th><th>Control</th></tr></thead>
 <tbody>
-<tr><td>Automation bias</td><td>The reviewer accepts every AI suggestion because it looks polished.</td><td>Reviewer must read the source, not only the draft. Track accept, edit and reject rates. Plant known errors to check the reviewer is catching them.</td></tr>
+<tr><td>Automation bias</td><td>The reviewer accepts every AI suggestion because it looks polished.</td><td>Reviewer must read the source, not only the draft. Track accept, edit and reject rates. Plant known errors to check the reviewer is catching them. <a href="../reviewer-test/">Try this in the reviewer test</a>.</td></tr>
 <tr><td>Wrong but confident output</td><td>A requirement is rated Low that should be High. A cited clause does not exist.</td><td>Risk floors for critical functions, checked by rule. Every citation verified against the source document.</td></tr>
-<tr><td>Different answer each run</td><td>The same input gives a different risk rating tomorrow.</td><td>Repeat runs, report disagreement, and send disagreements to a person.</td></tr>
+<tr><td>Different answer each run</td><td>The same input gives a different risk rating tomorrow.</td><td>Repeat runs, report disagreement, and send disagreements to a person. <a href="../urs-checker/">See three runs compared</a>.</td></tr>
 <tr><td>Model or prompt changes</td><td>A vendor update changes behaviour after validation.</td><td>Record model and prompt version. Treat a change as a change-control event and re-run the known-answer set.</td></tr>
 <tr><td>Confidential or patient data leaves the company</td><td>Someone pastes real records into a public tool.</td><td>Approved tools only, masked data, and an explicit rule for what may be entered. Patient data stays in approved environments.</td></tr>
 <tr><td>Marking your own homework</td><td>The same AI drafts the content and approves it.</td><td>Approval is by a named person. A second AI is a check, not an approver.</td></tr>
 </tbody></table></div>
 </section>
 
-<section aria-labelledby="h-ex">
+<section class="band" aria-labelledby="h-ex">
 <h2 id="h-ex">One worked example, with measured results</h2>
 <p class="lead">A SharePoint Online migration, rebuilt as a small proof of concept on fictional data: three sites, 100 documents, planted errors and an answer key written before any run. The code, prompts and results are public.</p>
 <div class="kpis">
@@ -253,14 +228,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <li>The Phase 3 review of 54 items was done by an AI standing in as reviewer, and is labelled that way. It is not evidence of human oversight. The earlier classification review was decided by the author.</li>
 <li>The data is small, clean and synthetic, and one author wrote the keys. It does not show how AI performs on a real validation.</li>
 </ul>
-<p style="margin-top:10px;font-size:.93rem"><a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">View the repository on GitHub</a></p>
+<p style="margin-top:10px;font-size:.93rem"><a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">View the repository on GitHub</a><br><a href="../urs-checker/">Work through the URS and its three AI runs yourself</a></p>
 </div>
 </section>
 
-<footer>
-<p>Nutan Majge, Computer System Validation Lead. Frameworks referenced: FDA Computer Software Assurance, GAMP 5, 21 CFR Part 11, EU Annex 11, ISO 13485, ALCOA+. This page is a teaching aid and not regulatory or legal advice. AI inside a medical device or a diagnostic product is a separate regulatory question and is not covered here.</p>
-</footer>
 </main>
+<footer class="band sky">
+<p style="font-size:16px"><strong>Nutan Majge, Computer System Validation Lead.</strong> I am looking for CSV, CSA and validation lead roles. <a href="https://www.linkedin.com/in/nutan-majge-37aa2b207/" target="_blank" rel="noopener">Contact me on LinkedIn</a>.</p>
+<p>Frameworks referenced: FDA Computer Software Assurance, GAMP 5, 21 CFR Part 11, EU Annex 11, ISO 13485, ALCOA+. This page is a teaching aid and not regulatory or legal advice. AI inside a medical device or a diagnostic product is a separate regulatory question and is not covered here.</p>
+</footer>
 
 <script>
 var DOMAINS={
