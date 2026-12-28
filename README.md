@@ -6,7 +6,7 @@ I have validated systems such as SAP, Veeva Vault, TrackWise and SharePoint Onli
 
 > **Synthetic data only.** Every site, document, name and number here is invented. Nothing comes from a current or former employer. This is a learning and demonstration project, not a validated tool and not for use in a regulated environment.
 
-**Live pages:** [home page](https://nutan1.github.io/ai-assisted-csv-validation/) (one sample LIMS risk assessment seen three ways, plus the measured results from this project) and [dashboard](https://nutan1.github.io/ai-assisted-csv-validation/dashboard/) (where AI helps across the CSV lifecycle). There is also an [interactive URS review](https://nutan1.github.io/ai-assisted-csv-validation/urs-checker/): adjust the rules to an SOP, compare your own ratings with three AI runs (or let AI go first), then review every item. The page does not contact an AI service. It shows the three saved Phase 3 runs, or replies the visitor pastes in.
+**Live pages:** [home page](https://nutan1.github.io/ai-assisted-csv-validation/) (one sample LIMS risk assessment seen three ways, plus the measured results from this project) and [dashboard](https://nutan1.github.io/ai-assisted-csv-validation/dashboard/) (where AI helps across the CSV lifecycle). There is also an [interactive URS review](https://nutan1.github.io/ai-assisted-csv-validation/urs-checker/): adjust the rules to an SOP, compare your own ratings with three AI runs (or let AI go first), then review every item. The page does not contact an AI service. It shows the three saved Phase 3 runs, or replies the visitor pastes in. The [reviewer test](https://nutan1.github.io/ai-assisted-csv-validation/reviewer-test/) shows 10 saved AI drafts, some with an error planted on purpose, and reports how many the reviewer catches.
 
 ## The scenario
 
@@ -47,6 +47,7 @@ Anything that can be checked with a rule is checked with a rule, so results repe
 ```
 index.html                      website home page (GitHub Pages)
 preview.png                     picture shown when the home page link is shared
+reviewer-test/                  page that measures how many planted errors a reviewer catches (errors.js holds the answers)
 urs-checker/
   index.html                    page: rules, three AI runs, human and AI compared, review report
   rules.js                      browser version of src/urs_checks.py
@@ -77,6 +78,7 @@ tests/
   test_record_review.py         28 automated tests
   test_urs_checks.py            40 automated tests
   test_rtm_drafter.py           53 automated tests
+  test_reviewer_test_page.py    4 automated tests (planted errors are valid)
   test_urs_checker_page.py      3 automated tests (page data matches the Python rules)
 evaluation/
   evaluate_phase1.py            compares findings with the answer key

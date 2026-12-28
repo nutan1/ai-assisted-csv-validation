@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you catch the AI’s mistakes? A reviewer test | Nutan Majge</title>
+<meta name="description" content="Review 10 AI-drafted risk ratings and test cases. Some contain a planted error. See how many you catch and what you miss.">
+<meta name="author" content="Nutan Majge">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light;--sky:#4fb3e8;--pale:#e4f3fc;--ink:#10223a;--mute:#475a70;--line:#c3d6e4;--porg:#ffe9d9}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Outfit,"Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px)}h2:focus{outline:0}h3{font-size:18px}p{margin:0}
+.band{padding:clamp(28px,4vw,52px) max(16px,calc((100vw - 1200px)/2),4vw)}.sky{background:var(--sky)}.pale{background:var(--pale)}.lead{max-width:66ch;margin-top:12px}.small{font-size:14px;color:var(--mute)}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(20px,3vw,36px)}nav b{margin-right:auto;font:600 18px Outfit,system-ui,sans-serif}nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline}
+label,legend{font-weight:600}input[type=text],select{display:block;width:100%;min-height:44px;margin-top:6px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:4px;padding:8px 10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:20px;max-width:800px}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:46px;padding:8px 20px;border-radius:4px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}button.go{background:var(--ink);color:#fff}button:hover{text-decoration:underline}.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.err{margin-top:14px;padding:10px 14px;background:var(--porg);border-radius:4px;font-weight:600}
+progress{display:block;width:100%;height:8px;margin-top:12px;accent-color:var(--ink)}
+.req{background:var(--pale);padding:16px 18px;border-radius:6px;margin-top:22px}.req p,.draft>p{margin-top:6px}.draft{margin-top:22px}.tc{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.tc ol{margin:8px 0;padding-left:22px}
+fieldset{border:0;margin:0;padding:0}.pick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}.pick input{width:20px;height:20px;flex:none}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}.nums b{display:block;font:600 32px/1.15 Outfit,"Segoe UI",system-ui,sans-serif}
+.box{border:1px solid var(--line);border-radius:6px;padding:4px 18px;margin-top:12px}.box[open]{padding-bottom:16px}.box p{margin-top:6px}.miss{background:var(--porg)}.ok>summary::after{content:" ✓"}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px}
+.pts{margin:16px 0 0;padding-left:20px;max-width:80ch}.pts li{margin-top:8px}
+@media(max-width:760px){.nums{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style></head><body>
+<header class="sky band"><nav aria-label="Main"><b>Nutan Majge</b><a href="../">Home</a><a href="../urs-checker/">Try it on a URS</a><a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">GitHub</a></nav>
+<h1>Can you catch the AI’s mistakes?</h1><p class="lead">“A human reviews it” is only a control if the human finds the errors. This test measures that.</p></header>
+<main>
+<section class="band" id="intro"><h2 tabindex="-1">Review 10 AI drafts</h2>
+<ul class="pts"><li>Each draft has a requirement, an AI risk rating and AI test cases.</li><li>Some drafts contain one planted error. You are not told how many until the end.</li><li>Judge the AI draft, not the wording of the requirement.</li><li>High risk needs at least one scripted test. Lower risk may use unscripted tests.</li><li>You cannot go back. Allow about 10 to 15 minutes. Your time per draft is recorded.</li></ul>
+<form id="begin"><div class="two"><label for="name">Your name (optional)<input type="text" id="name" autocomplete="off"></label><label for="code">Set code (optional)<input type="text" id="code" maxlength="20" autocomplete="off" aria-describedby="ch"></label></div>
+<p class="small" id="ch" style="margin-top:8px;max-width:80ch">Use the same code to give everyone in a team the same test. Leave it empty for a random one.</p>
+<div class="act"><button class="go" type="submit" id="start">Start the test</button></div><p class="err" id="ierr" role="alert" hidden></p></form></section>
+
+<section class="band" id="test" hidden><h2 tabindex="-1" id="count"></h2><progress id="bar" max="10" value="0" aria-label="Drafts finished"></progress><div id="card"></div>
+<form id="form" class="band pale" style="margin-top:28px;padding:22px;border-radius:6px"><fieldset><legend>Would you approve this draft?</legend>
+<label class="pick"><input type="radio" name="v" value="ok">Yes, I found no problem</label><label class="pick"><input type="radio" name="v" value="bad">No, something is wrong</label></fieldset>
+<div class="two" id="why" hidden><label for="type">What is wrong?<select id="type"><option value="">Choose</option></select></label><label for="note">Note (optional)<input type="text" id="note" autocomplete="off"></label></div>
+<p class="err" id="ferr" role="alert" hidden></p><div class="act"><button class="go" type="submit" id="submit"></button></div></form></section>
+
+<section class="band" id="result" hidden><h2 tabindex="-1" id="head"></h2><p class="lead" id="meaning"></p><p class="small" id="meta" style="margin-top:10px"></p><div class="nums" id="nums"></div>
+<p class="small" style="margin-top:22px;max-width:85ch">Read this with care. It is one short test with a few errors, and the errors were planted on purpose, so they may be easier or harder to find than real AI mistakes. A second attempt is easier because you have seen some answers.</p>
+<div id="list" style="margin-top:22px"></div><div class="act"><button type="button" class="go" id="save">Download result (CSV)</button><button type="button" id="again">Take another test</button></div></section>
+
+<section class="band pale"><h2>Why test the reviewer?</h2><p class="lead">AI drafts are fluent and mostly right, which makes the few errors easy to miss. A team that knows its catch rate can decide where it needs smaller batches, a second reviewer or automatic checks.</p>
+<p class="small" style="margin-top:18px;max-width:85ch">The drafts are real saved AI output (opus 5.6, 25 December 2026) for an invented SharePoint URS. The planted errors were written with AI help and are not mistakes the AI made. Nothing you enter leaves your browser. This is a teaching tool, not a validated one or a formal competency assessment. The answers are in the public code, so please do not look first.</p></section></main>
+<script src="../urs-checker/data.js"></script><script src="errors.js"></script><script src="test.js"></script></body></html>
