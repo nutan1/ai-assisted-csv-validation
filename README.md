@@ -6,6 +6,8 @@ I have validated systems such as SAP, Veeva Vault, TrackWise and SharePoint Onli
 
 > **Synthetic data only.** Every site, document, name and number here is invented. Nothing comes from a current or former employer. This is a learning and demonstration project, not a validated tool and not for use in a regulated environment.
 
+**Live pages:** [home page](https://nutan1.github.io/ai-assisted-csv-validation/) (one sample LIMS risk assessment seen three ways, plus the measured results from this project) and [dashboard](https://nutan1.github.io/ai-assisted-csv-validation/dashboard/) (where AI helps across the CSV lifecycle).
+
 ## The scenario
 
 Three fictional on-premises SharePoint sites are migrated to SharePoint Online. Some content is GxP, some is not, and one site is a mix.
@@ -43,6 +45,8 @@ Anything that can be checked with a rule is checked with a rule, so results repe
 ## Repository layout
 
 ```
+index.html                      website home page (GitHub Pages)
+preview.png                     picture shown when the home page link is shared
 data/
   generate_synthetic_data.py    builds all data from a fixed seed
   synthetic/                    generated CSV files

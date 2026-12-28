@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nutan Majge | AI-assisted computer system validation</title>
+<meta name="description" content="An interactive risk assessment comparing manual CSV, AI-assisted preparation and CSA thinking, with measured results on synthetic data. By Nutan Majge.">
+<meta name="author" content="Nutan Majge">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nutan1.github.io/ai-assisted-csv-validation/">
+<meta property="og:title" content="AI in computer system validation: AI drafts, people decide">
+<meta property="og:description" content="An interactive risk assessment comparing manual CSV, AI-assisted preparation and CSA thinking, with measured results on synthetic data. By Nutan Majge.">
+<meta property="og:image" content="https://nutan1.github.io/ai-assisted-csv-validation/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light;--sky:#4fb3e8;--pale:#e4f3fc;--ink:#10223a;--mute:#475a70;--line:#c3d6e4;--org:#ff7a1a;--porg:#ffe9d9}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Outfit,"Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:20px}p{margin:0}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100vw - 1200px)/2),4vw)}
+.sky{background:var(--sky)}.pale{background:var(--pale)}.lead{max-width:66ch;margin-top:12px}
+.small{font-size:14px;color:var(--mute)}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}thead th{border-top:0;font-size:15px}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td,.stack th{border:0;padding:4px 12px}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(24px,4vw,44px)}nav b{margin-right:auto;font:600 18px Outfit,system-ui,sans-serif}
+nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}nav a[hidden]{display:none}nav a:hover{text-decoration:underline}
+#compare{padding-top:20px}#grid{background:#fff;margin-top:28px;border-radius:6px;overflow:hidden}
+#grid th button{font:600 16px/1.35 Inter,system-ui,sans-serif;color:inherit;background:none;border:0;padding:0;min-height:44px;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:4px}
+#grid tr.on>*{background:var(--porg)}#grid td b{display:block}
+</style>
+<header class="sky band" id="compare">
+<nav aria-label="Main"><b>Nutan Majge</b><a href="#compare">Compare</a><a href="#areas">Side by side</a><a href="#workflow">Workflow</a><a href="#limits">AI limits</a><a href="#evidence">Evidence</a><a href="#about">About</a><a class="li" hidden target="_blank" rel="noopener">LinkedIn</a></nav>
+<h1>One LIMS risk assessment, three perspectives</h1>
+<p class="lead">Manual CSV gives the structure. AI speeds up the first draft. CSA thinking matches the testing to intended use and risk. People make every risk decision.</p>
+<table id="grid" class="stack"><thead><tr><th>LIMS function</th><th>Manual CSV score</th><th>AI-assisted preparation</th><th>CSA-informed assurance</th></tr></thead><tbody></tbody></table>
+<p style="margin-top:12px;font-size:14px">Training example for a fictional laboratory, not an approved validation record. All project data on this page is sample data. Select a function to see its assessment. Scores and test choices are examples.</p>
+</header>
+
+<style>
+#detail .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}#detail .cols>div{border-top:4px solid var(--sky);padding-top:14px}
+#detail dt{font-weight:600;margin-top:12px}#detail dd{margin:2px 0 0}#detail dl{margin:0}
+.who{background:var(--org);padding:18px 20px;margin-top:28px;border-radius:6px}.who b{display:block}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;background:var(--pale);padding:24px;margin-top:24px;border-radius:6px}
+.psd{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}.psd label{font-weight:600;font-size:15px;flex:1 1 110px}
+select{display:block;width:100%;min-height:44px;margin-top:4px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:4px;padding:0 10px}
+.scale{display:flex;gap:2px;margin-top:30px;position:relative}.scale span{background:#fff;padding:8px 6px;font-size:13px;line-height:1.3}.scale .on{background:var(--ink);color:#fff}
+.scale i{position:absolute;top:-16px;width:0;height:0;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--org)}
+@media(max-width:760px){#detail .cols,.calc{grid-template-columns:1fr}.calc{padding:18px 16px;gap:22px}}
+</style>
+<section class="band" id="detail"><h2 id="fn"></h2><p class="lead" id="fail"></p>
+<div class="calc"><div><h3>Score it yourself</h3><div class="psd">
+<label for="P">Probability<select id="P"><option>1</option><option>2</option><option>3</option></select></label>
+<label for="S">Severity<select id="S"><option>1</option><option>2</option><option>3</option></select></label>
+<label for="D">Detectability<select id="D"><option>1</option><option>2</option><option>3</option></select></label></div>
+<p class="small" style="margin-top:10px">Each runs from 1 to 3, where 3 is worst. A detectability of 3 means the failure is hard to find.</p></div>
+<div aria-live="polite"><div class="big" id="rpn"></div><div class="scale" id="scale"></div><p id="flag" style="margin-top:14px"></p></div></div>
+<div class="cols" id="cols"></div><p class="who"><b>Who decides</b><span id="who"></span></p>
+<div style="margin-top:52px"><h2>The score is an input, not the decision</h2><p class="lead">Two functions above score Low: result approval (3) and sample status search (2). They do not deserve the same testing. A failed approval step could let an unreviewed result support a release decision. That is why severe consequences need an escalation rule in the approved SOP, and why AI must never change the scoring rules.</p></div></section>
+
+<style>.defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:26px 0 34px}.defs p{margin-top:8px}@media(max-width:760px){.defs{grid-template-columns:1fr}}</style>
+<section class="band pale" id="areas"><h2>CSA is not an AI guideline</h2>
+<p class="lead">These terms are often mixed up. They answer different questions, and one project can use all three.</p>
+<div class="defs"><div><h3>Manual risk-based CSV</h3><p>The documented lifecycle: functions, failure modes, P/S/D scores, controls, residual risk and test coverage.</p></div>
+<div><h3>AI-assisted preparation</h3><p>A way of working. AI helps draft and check content. It does not replace the lifecycle, the experts or QA approval.</p></div>
+<div><h3>CSA</h3><p>FDA’s risk-based approach to showing that production or quality system software is fit for its intended use.</p></div></div>
+<table class="stack" id="life"><thead><tr><th>Area</th><th>Manual risk-based CSV</th><th>AI-assisted preparation</th><th>CSA-informed assurance</th></tr></thead><tbody></tbody></table></section>
+
+<style>
+#steps{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}#steps li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+#steps .h{background:var(--porg);padding:10px 14px;border-radius:4px}
+.lim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:24px}.lim ul,.gov{margin:12px 0 0;padding-left:20px}.lim li,.gov li{margin-top:8px}.gov{columns:2;column-gap:40px}.gov li{break-inside:avoid}
+@media(max-width:760px){#steps li{grid-template-columns:1fr;gap:8px}.lim{grid-template-columns:1fr;gap:28px}.gov{columns:1}}
+</style>
+<section class="band" id="workflow"><h2>A person checks every step of the AI workflow</h2><p class="lead">AI output is a draft. It is not evidence that the software works.</p><ol id="steps"></ol></section>
+
+<section class="band sky" id="limits"><h2>What AI may do, and what it must never do alone</h2><div class="lim">
+<div><h3>AI may help to</h3><ul><li>Summarise approved documents and list system functions</li><li>Draft failure modes, risk wording and possible controls</li><li>Calculate RPN from scores that people have approved</li><li>Draft test scenarios, checklists and traceability links</li><li>Compare a change request with the existing risks</li></ul></div>
+<div><h3>AI must never</h3><ul><li>Invent configuration, controls, rules or test results</li><li>Choose P, S or D as if it knew the real process</li><li>Approve a rating, accept residual risk or release product</li><li>Claim that a test passed</li><li>Change a validated system or a controlled document</li></ul></div></div>
+<h3 style="margin-top:36px">Controls to have in place first</h3><ul class="gov"><li>An AI service approved for the type of data involved</li><li>A written intended use, such as drafting but not approving</li><li>An assessment of the AI tool itself</li><li>Controlled, versioned source documents</li><li>Records of prompts, outputs, model version, reviewer and corrections</li><li>Independent human checks of references, scores, controls and tests</li><li>A process for errors, outages, and model or prompt changes</li></ul></section>
+
+<style>
+.ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}.big{font-size:44px}.ev p{margin-top:6px}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:52px}.m{margin-top:16px}.m div{height:30px;background:var(--line);margin-top:4px;padding:3px 10px;font-weight:600;white-space:nowrap}.m .n{background:var(--org)}
+.half ul{margin:14px 0 0;padding-left:20px}.half li{margin-top:8px}
+@media(max-width:900px){.ev{grid-template-columns:1fr 1fr}}@media(max-width:700px){.half{grid-template-columns:1fr;gap:36px}}@media(max-width:420px){.ev{grid-template-columns:1fr}}
+</style>
+<section class="band" id="evidence"><h2>What I have measured so far</h2>
+<p class="lead">These results come from my public proof of concept, a SharePoint migration built on synthetic data. It is a separate project from the LIMS example above.</p>
+<div class="ev">
+<div><div class="big">10 of 10</div><p><b>Planted migration errors found by rules.</b> No false positives. This was a script, not AI.</p></div>
+<div><div class="big">10 of 11</div><p><b>Libraries AI classified correctly.</b> The last was “unsure” in all 3 runs. My criteria required all 11, so this test was not met.</p></div>
+<div><div class="big">9 of 9</div><p><b>Weak requirements found by rules.</b> These were the planted weaknesses that a rule can detect. No false positives.</p></div>
+<div><div class="big">3 of 17</div><p><b>Risk ratings that changed between AI runs.</b> All 3 runs met the criteria, but this is why a person sets the risk.</p></div>
+</div>
+<p class="small" style="margin-top:22px;max-width:80ch">Limits: small, clean data, and one author wrote the answer keys. I decided the 6 classification items sent for review. The 54 test-drafting items were reviewed by an AI stand-in, so they are not evidence of human oversight. <a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">See the project on GitHub</a>.</p>
+<div class="half"><div><h3>Sample figures: how risk-based work can reduce effort</h3><p style="margin-top:8px">An illustrative SharePoint migration, using sample data. It shows how early cleanup and risk-based testing, without AI, could reduce the work. These are not results from a real project.</p><div id="past"></div></div>
+<div><h3>How I explain my approach</h3><p style="margin-top:14px">I review the requirements and process, identify failure modes, score P, S and D with the team, and link each risk to testing. An approved AI tool can speed up the first draft, suggest failure scenarios and check consistency.</p><p style="margin-top:14px">I do not rely on AI for the final risk decision. Process owners and experts confirm the scenarios, the team assigns the ratings, and QA approves the record.</p><p style="margin-top:14px"><b>The goal is the right level of assurance, not faster paperwork.</b></p></div></div></section>
+
+<footer class="band sky" id="about"><h2>Computer System Validation Lead, pharma and medical devices</h2>
+<p class="lead">I have about 11 years in computer system validation, and I am looking for CSV, CSA and validation lead roles.</p>
+<div class="half" style="margin-top:28px"><div><h3>Systems</h3><p style="margin-top:8px">SAP, Veeva Vault, TrackWise, CTMS, LMS and SharePoint Online</p><h3 style="margin-top:22px">Deliverables</h3><p style="margin-top:8px">Validation plans, requirements, risk assessments, IQ/OQ/PQ, traceability matrices, deviations and summary reports</p></div>
+<div><h3>Methods and rules</h3><p style="margin-top:8px">GAMP 5, Computer Software Assurance, 21 CFR Part 11, EU Annex 11 and ALCOA+ data integrity</p><h3 style="margin-top:22px">Work samples</h3><p style="margin-top:8px"><a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">AI-assisted CSV validation on GitHub</a><br><a href="dashboard/">Guide: where AI helps across the CSV lifecycle</a><br><a class="li" hidden target="_blank" rel="noopener">Contact me on LinkedIn</a></p></div></div>
+<p style="font-size:14px;margin-top:32px;max-width:85ch"><b>Scope:</b> <a href="https://www.fda.gov/media/188844/download" target="_blank" rel="noopener">FDA’s Computer Software Assurance guidance, February 2026</a> is nonbinding and covers software used in medical device production and quality systems. It does not automatically govern every pharmaceutical GxP system. Scores, bands and test choices here are examples. A real assessment follows the site’s approved SOP. This page is not regulatory advice.</p></footer>
+
+<script>{
+// Paste your LinkedIn profile address between the quotes. The LinkedIn links stay hidden until you do.
+const LINKEDIN='';
+if(LINKEDIN)document.querySelectorAll('.li').forEach(a=>{a.href=LINKEDIN;a.hidden=false});
+const $=i=>document.getElementById(i);
+// Edit the examples here. s = [P,S,D]; m = manual; a = AI (short, prepares, watch for); c = CSA (short, test type, why, evidence); h = human decision
+const F=[
+{q:'Enter a test result against a sample',f:'A result could be entered against the wrong sample, or changed without a trace. That could lead to a wrong quality or release decision.',s:[2,3,2],m:['OQ tests of sample-to-result link, units, decimals and permissions. PQ of the routine workflow where justified.','Requirement, risk assessment, executed tests, deviations and QA approval.'],a:['Drafts failure scenarios','Wrong sample, wrong unit or decimal, unauthorised edit, missing review.','May miss local workflows, such as re-tests or manual transcription.'],c:['High process risk','Scripted testing','The result supports a product-quality decision. Challenge wrong samples, units, limits and edits after entry.','Intended use, risk, actual results, issues and a conclusion.'],h:'The process owner confirms how results are used. The team assigns the scores.'},
+{q:'Receive a sample and assign its ID',f:'Two samples could share an ID, or a label could be swapped. Every later result would then be linked to the wrong material.',s:[2,3,1],m:['OQ tests of unique IDs, barcode printing and scanning, and rejected duplicates.','Executed tests, label samples and configuration record.'],a:['Drafts duplicate and label tests','Duplicate ID, damaged barcode, reprinted label and cancelled receipt.','May list a barcode control that is not installed.'],c:['High process risk','Scripted testing','Identity errors carry through the whole process. Script duplicates, reprints and failed scans.','Test results with the configuration version.'],h:'The laboratory expert confirms how samples really arrive and are labelled.'},
+{q:'Limit access by role',f:'An unauthorised user could enter, change or approve results. The record would no longer be attributable.',s:[1,3,3],m:['OQ tests of allowed and denied actions for each role in the access matrix.','Approved access matrix and executed tests.'],a:['Drafts allowed and denied cases','One case for each role and action in the approved matrix.','May assume standard roles that the site does not use.'],c:['High process risk','Scripted testing','Start with denied actions: analyst approving own result, expired account, shared login.','Roles tested, results, issues and a conclusion.'],h:'The system owner approves the access matrix.'},
+{q:'Review and approve a result',f:'An unreviewed result could be marked as approved and used in a release decision.',s:[1,3,1],m:['OQ tests of the review step, rejection, return for correction and signature.','Executed tests and signature evidence.'],a:['Drafts workflow challenges','Skipped review, self-approval, rejected result and change after approval.','May treat the low score as permission to test less.'],c:['High process risk','Scripted testing','The score is low, but the consequence is severe. Escalate, and script every route around the approval step.','Rationale for escalation, results and approval.'],h:'QA confirms the escalation and approves the assurance level.'},
+{q:'Keep the audit trail',f:'A change could be saved without the user, time, old value or reason. Data integrity could not be shown.',s:[1,3,3],m:['OQ tests of create, change and delete, then review of the audit trail record.','Executed tests and audit trail exports.'],a:['Drafts a field checklist','User, time, old value, new value and reason for each record type.','Cannot see an event that was never logged.'],c:['Regulated record','Targeted scripts','Focus on critical fields, and confirm that users cannot switch logging off. Use supplier evidence for standard functions.','System logs in place of screenshots where suitable.'],h:'QA decides which records and fields are critical.'},
+{q:'Search and view sample status',f:'A user could see an out-of-date status and lose time. The controlled record is unaffected.',s:[2,1,1],m:['A short OQ test comparing the search result with known samples.','Executed short script.'],a:['Drafts a quick checklist','Filters, date ranges, empty results and special characters.','May describe filters that do not exist.'],c:['Lower process risk','Unscripted testing','Explore realistic searches without step-by-step scripts. Confirm first that nobody releases product from this screen.','What was tested, what was found, conclusion, tester and date.'],h:'The process owner confirms the screen is not used for quality decisions.'}];
+const L=[
+['Starting point','Specialist reviews requirements, process maps, design and past incidents.','Summarises approved documents and lists functions to confirm.','Defines the intended use of each feature first.'],
+['Risk identification','Experts list failure modes, causes and effects, often in an FMEA.','Proposes failures. It may miss local steps or invent assumptions.','Considers failures that could reasonably happen, including setup, security and user error.'],
+['Risk scoring','Team assigns P, S and D under the SOP and calculates RPN.','Checks the arithmetic after people approve the scores.','No RPN sheet is assumed. The rationale for the rigor is documented.'],
+['Risk evaluation','Approved thresholds set the band.','Flags entries that do not match the thresholds.','Separates high process risk from lower process risk.'],
+['Controls','Specialist defines technical and procedural controls.','Drafts candidates. Experts confirm that each one exists.','Counts only controls that are in place and evidenced.'],
+['Testing','Risk score sets the depth of scripted OQ and PQ.','Drafts positive, negative and boundary cases.','Chooses scripted or unscripted testing to suit the risk.'],
+['Evidence','Team prepares the RTM, protocols, results and summary report.','Suggests links. The team verifies each against real records.','Keeps enough objective evidence to support fitness for use.'],
+['Approval','Experts, system owner and QA approve.','Every AI statement is checked by a qualified person.','Critical thinking and a written rationale.'],
+['Changes','Reassessed through change control and periodic review.','Suggests which risks a change may affect.','Reassessed when use, setup, supplier or interfaces change.']];
+const W=[
+['Supply sources','Receives approved requirements, process, configuration and SOPs.','Confirm the AI service is approved for this data.'],
+['Extract functions','Lists functions and intended uses, citing the source or stating “not provided”.','Check each one against its source.'],
+['Propose failures','Drafts failures, effects, causes and possible controls.','Process owner, IT and CSV add local cases and remove unsupported ones.'],
+['Score the risk','Checks arithmetic and thresholds only.','Assign P, S and D under the approved SOP.'],
+['Choose testing','Drafts test ideas.','Select the test depth, approve the tests and run them.'],
+['Verify evidence','Suggests traceability links.','Check links, deviations and residual risk against real records.'],
+['Approve','No role.','QA reviews and approves the controlled record.']];
+const B=[['Low',1,3],['Medium',4,9],['High',10,18],['Critical',19,27]],band=n=>B.find(b=>n<=b[2])[0],mul=a=>a[0]*a[1]*a[2];
+let cur=0;
+$('grid').tBodies[0].innerHTML=F.map((r,i)=>`<tr><th scope="row"><button type="button" id="r${i}">${r.q}</button></th><td data-l="Manual CSV score"><b>${band(mul(r.s))}, RPN ${mul(r.s)}</b>P${r.s[0]} × S${r.s[1]} × D${r.s[2]}</td><td data-l="AI-assisted preparation">${r.a[0]}</td><td data-l="CSA-informed assurance"><b>${r.c[0]}</b>${r.c[1]}</td></tr>`).join('');
+const calc=()=>{const v=['P','S','D'].map(i=>+$(i).value),n=mul(v),k=band(n),same=v.join()===F[cur].s.join();
+$('rpn').textContent=`RPN ${n}, ${k}`;
+$('scale').innerHTML=B.map(b=>`<span class="${b[0]===k?'on':''}" style="flex:${b[2]-b[1]+1} 1 0">${b[0]}<br>${b[1]}–${b[2]}</span>`).join('')+`<i style="left:${(n-.5)/27*100}%"></i>`;
+$('flag').innerHTML=(v[1]===3&&n<10?`<b>Severity is 3, but the band is ${k}.</b> Check the SOP for an escalation rule before accepting this result.`:'The team records the reason for each score, then confirms the band against the approved SOP.')+(same?'':' These are your scores. The assessment below uses the example scores.')};
+const show=()=>{const r=F[cur];
+[...$('grid').tBodies[0].rows].forEach((t,i)=>{t.classList.toggle('on',i===cur);$('r'+i).setAttribute('aria-pressed',i===cur)});
+$('fn').textContent=r.q;$('fail').textContent=r.f;$('who').textContent=r.h;
+$('cols').innerHTML=`<div><h3>Manual risk-based CSV</h3><dl><dt>Testing</dt><dd>${r.m[0]}</dd><dt>Evidence</dt><dd>${r.m[1]}</dd></dl></div>
+<div><h3>AI-assisted preparation</h3><dl><dt>What AI prepares</dt><dd>${r.a[1]}</dd><dt>What to watch for</dt><dd>${r.a[2]}</dd></dl></div>
+<div><h3>CSA-informed assurance</h3><dl><dt>${r.c[0]}, ${r.c[1].toLowerCase()}</dt><dd>${r.c[2]}</dd><dt>Evidence</dt><dd>${r.c[3]}</dd></dl></div>`;calc()};
+const set=a=>['P','S','D'].forEach((k,i)=>$(k).value=a[i]);
+F.forEach((r,i)=>$('r'+i).addEventListener('click',()=>{cur=i;set(r.s);show();$('detail').scrollIntoView({block:'start'})}));
+['P','S','D'].forEach(k=>$(k).addEventListener('change',calc));
+const start=d=>{cur=F[d?.cur]?d.cur:0;set(d?.v||F[cur].s);show()},hot=window.claude?.hot;
+hot?.snapshot?.(()=>({cur,v:['P','S','D'].map(i=>+$(i).value)}));
+hot?.ready?hot.ready(start):start(hot?.data);
+$('life').tBodies[0].innerHTML=L.map(l=>`<tr><th scope="row">${l[0]}</th><td data-l="Manual risk-based CSV">${l[1]}</td><td data-l="AI-assisted preparation">${l[2]}</td><td data-l="CSA-informed assurance">${l[3]}</td></tr>`).join('');
+$('steps').innerHTML=W.map(w=>`<li><h3>${w[0]}</h3><div><b>AI</b><br>${w[1]}</div><div class="h"><b>People</b><br>${w[2]}</div></li>`).join('');
+$('past').innerHTML=[['Test scripts',170,115],['Hours of effort',340,220],['Deviations',24,8]].map(([n,a,b])=>`<div class="m"><b>${n}</b><div style="width:100%">${a} before</div><div class="n" style="width:${b/a*100}%">${b} after</div></div>`).join('');
+}</script></body></html>
