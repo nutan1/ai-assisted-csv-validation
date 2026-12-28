@@ -6,7 +6,7 @@ I have validated systems such as SAP, Veeva Vault, TrackWise and SharePoint Onli
 
 > **Synthetic data only.** Every site, document, name and number here is invented. Nothing comes from a current or former employer. This is a learning and demonstration project, not a validated tool and not for use in a regulated environment.
 
-**Live pages:** [home page](https://nutan1.github.io/ai-assisted-csv-validation/) (one sample LIMS risk assessment seen three ways, plus the measured results from this project) and [dashboard](https://nutan1.github.io/ai-assisted-csv-validation/dashboard/) (where AI helps across the CSV lifecycle). Also a [URS checker](https://nutan1.github.io/ai-assisted-csv-validation/urs-checker/): choose a sample URS or paste your own, and the Phase 3 rules run in your browser.
+**Live pages:** [home page](https://nutan1.github.io/ai-assisted-csv-validation/) (one sample LIMS risk assessment seen three ways, plus the measured results from this project) and [dashboard](https://nutan1.github.io/ai-assisted-csv-validation/dashboard/) (where AI helps across the CSV lifecycle). There is also an [interactive URS review](https://nutan1.github.io/ai-assisted-csv-validation/urs-checker/): adjust the rules to an SOP, compare your own ratings with three AI runs (or let AI go first), then review every item. The page does not contact an AI service. It shows the three saved Phase 3 runs, or replies the visitor pastes in.
 
 ## The scenario
 
@@ -48,8 +48,10 @@ Anything that can be checked with a rule is checked with a rule, so results repe
 index.html                      website home page (GitHub Pages)
 preview.png                     picture shown when the home page link is shared
 urs-checker/
-  index.html                    page to test a URS against the Phase 3 rules
+  index.html                    page: rules, three AI runs, human and AI compared, review report
   rules.js                      browser version of src/urs_checks.py
+  ai.js                         browser version of the AI steps in src/rtm_drafter.py
+  app.js                        page logic
   data.js                       rule word lists and invented sample URS documents
 data/
   generate_synthetic_data.py    builds all data from a fixed seed

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Test a URS against validation rules | Nutan Majge</title>
-<meta name="description" content="Choose a sample URS or paste your own, and check it for vague wording, optional verbs, open lists, duplicates and missing topics. Runs in your browser.">
+<title>How a CSV lead can use AI on a URS | Nutan Majge</title>
+<meta name="description" content="Try it on a sample URS: rules you can adjust to your SOP, three AI runs with CSA testing, human and AI ratings compared, and a report that a person reviews.">
 <meta name="author" content="Nutan Majge">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
 <style>
@@ -29,71 +29,87 @@ table{border-collapse:collapse;width:100%;margin-top:26px}th,td{text-align:left;
 tbody th{white-space:nowrap}tr.hit>*{background:var(--porg)}td p+p{margin-top:8px}
 .rules{margin:18px 0 0;padding-left:20px;max-width:80ch}.rules li{margin-top:8px}
 @media(max-width:700px){.pick{grid-template-columns:1fr}thead{display:none}tbody tr{display:grid;border-top:1px solid var(--line);padding:8px 0}tr.hit{background:var(--porg)}td,th{border:0;padding:4px 12px}}
+fieldset{border:0;margin:0;padding:0}fieldset:disabled{opacity:.65}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+details.box{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 18px}details.box[open]{padding-bottom:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:12px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
+input[type=text]{display:block;width:100%;min-height:44px;margin-top:6px;font:16px Inter,system-ui,sans-serif;color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:8px 10px;background:#fff}
+textarea.s{min-height:110px}.chk{display:flex;gap:10px;align-items:center;font-weight:400;min-height:36px}.chk input{width:20px;height:20px;flex:none}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 0;padding:0;font-weight:600}
+.way{display:block;background:#fff;border:1px solid var(--ink);border-radius:6px;padding:16px 18px;cursor:pointer;font-weight:400}.way:has(:checked){background:var(--porg);outline:2px solid var(--ink)}.way b{display:block}.way input{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px}.way span{display:block;margin-top:8px}
+.run textarea{min-height:150px;font-size:14px}.st{margin-top:8px;font-weight:600;overflow-wrap:anywhere}.st.bad{background:var(--porg);padding:8px 10px;border-radius:4px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}.nums b{display:block;font:600 32px/1.15 Outfit,"Segoe UI",system-ui,sans-serif}
+.note{background:var(--porg);padding:14px 18px;border-radius:6px;margin-top:20px;max-width:90ch}
+h3{font:600 21px/1.2 Outfit,"Segoe UI",system-ui,sans-serif;margin:40px 0 0}h2:focus{outline:0}
+table select{margin:0;min-height:44px}table textarea{min-height:44px;margin-top:8px;font-size:15px}td ol{margin:6px 0 0;padding-left:20px}td summary{font-weight:400}
+#queue tbody th{white-space:normal}#cmp td{overflow-wrap:normal}@media(min-width:701px){#queue tbody th{width:24%}#queue td:last-child{width:230px}#hrows td:nth-child(n+3){width:180px}#cmp th{white-space:nowrap}}.done{background:var(--pale)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.nums{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr}}
+@media(max-width:700px){.two{grid-template-columns:1fr}td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+@media print{.np,nav,.act{display:none!important}.band{padding:12px 0}body{font-size:12px}tr{break-inside:avoid}}
 </style></head><body>
-<header class="sky band"><nav aria-label="Main"><b>Nutan Majge</b><a href="../">Home</a><a href="../dashboard/">Dashboard</a><a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">GitHub</a></nav>
-<h1>Test a URS against the rules</h1>
-<p class="lead">Choose a sample user requirements specification, or use your own. Fixed rules look for wording that is hard to test. No AI is used here, so the same text always gives the same findings.</p></header>
+<header class="sky band np"><nav aria-label="Main"><b>Nutan Majge</b><a href="../">Home</a><a href="../dashboard/">Dashboard</a><a href="https://github.com/nutan1/ai-assisted-csv-validation" target="_blank" rel="noopener">GitHub</a></nav>
+<h1>How a CSV lead can use AI on a URS</h1>
+<p class="lead">Take one user requirements specification through fixed rules, three AI runs and a human review. You set the rules, and you make every decision.</p>
+<ol class="flow"><li>1. Your rules</li><li>2. Your way of working</li><li>3. Three AI runs</li><li>4. Your review report</li></ol></header>
 
-<main><section class="band pale"><form id="form">
+<main><section class="band pale np"><h2>1. Choose a URS and set your rules</h2><form id="form" style="margin-top:22px"><fieldset id="setup">
 <div class="pick"><label for="sample">Choose a sample URS<select id="sample"></select></label>
 <label for="file">Or open your own file (CSV or TXT)<input type="file" id="file" accept=".csv,.txt,text/csv,text/plain"></label></div>
 <label for="text">Requirements, one per line</label>
 <textarea id="text" spellcheck="false" aria-describedby="help" placeholder="URS-001 | The system shall ..."></textarea>
-<p class="small" id="help" style="margin-top:8px;max-width:85ch">Edit the text or paste your own. Write each line as “ID | requirement”, or leave out the ID and one is added. A CSV needs the columns req_id and requirement_text. The text stays in your browser and is not uploaded or saved. Even so, follow your company’s rules on confidential documents.</p>
-<div class="act"><button class="go" type="submit">Check this URS</button><button type="button" id="clear">Clear</button></div>
+<p class="small" id="help" style="margin-top:8px;max-width:85ch">Edit the text or paste your own. Write each line as “ID | requirement”, or leave out the ID and one is added. A CSV needs the columns req_id and requirement_text. This page does not upload or save your text. Use sample text unless your company allows otherwise.</p>
+<details class="box"><summary>Adjust the rules to your SOP and project</summary>
+<div class="two"><label for="proj">Project name (optional)<input type="text" id="proj" autocomplete="off"></label><label for="sop">SOP reference (optional)<input type="text" id="sop" autocomplete="off"></label></div>
+<div class="two"><div><b>Rules to apply</b><div id="types"></div></div>
+<div><label for="topics">Topics your URS must cover<textarea class="s" id="topics" spellcheck="false" style="min-height:230px"></textarea></label><p class="small">One per line: topic, a colon, then the words to look for.</p></div>
+<label for="vague">Vague words to flag<textarea class="s" id="vague" spellcheck="false"></textarea></label>
+<div><label for="weak">Optional verbs to flag<input type="text" id="weak" autocomplete="off"></label><label for="dup" style="margin-top:14px">Flag two requirements as near-copies when they share<select id="dup"></select></label></div></div>
+<div class="act"><button type="button" id="defaults">Restore default rules</button></div></details>
+<div class="act"><button class="go" type="submit">Check with these rules</button><button type="button" id="clear">Clear text</button></div></fieldset>
+<p id="lock" class="note" hidden>The URS and rules are locked, so every step uses the same version. <button type="button" id="restart" style="margin-left:8px">Change them and start again</button></p>
 <p id="err" role="alert" hidden></p></form></section>
 
-<section class="band" id="results" hidden><h2 id="sum" tabindex="-1"></h2><p class="lead" id="sub"></p>
+<section class="band np" id="results" hidden><h2 id="sum" tabindex="-1"></h2><p class="lead" id="sub"></p>
 <div id="gaps" hidden><b>Expected topics that no requirement mentions</b><ul></ul></div>
-<table><thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Findings</th></tr></thead><tbody id="rows"></tbody></table>
+<details class="box" open><summary>Findings for each requirement</summary><table><thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Findings</th></tr></thead><tbody id="rows"></tbody></table></details>
 <div class="act"><button type="button" id="save">Download findings (CSV)</button></div></section>
 
-<section class="band pale"><h2>What the rules check</h2><ul class="rules">
-<li><b>Vague wording</b> with nothing to measure, such as “fast” or “user-friendly”.</li>
-<li><b>Optional verbs</b> such as “should” or “may”, or no “shall” at all.</li>
-<li><b>Open-ended lists</b> such as “etc.” or “and/or”.</li>
-<li><b>Several requirements in one</b>, shown by more than one “shall”.</li>
-<li><b>Near-copies</b>, where at least half of the main words match.</li>
-<li><b>Missing topics:</b> audit trail, electronic signature, access, version control, data migration, backup and retention. This list was written for a GxP document system, so a gap may not matter for another type of system.</li></ul>
-<h2 style="margin-top:36px">What they cannot tell you</h2>
-<p class="lead">Rules do not understand meaning. They miss contradictions and the same requirement written in different words, and they can flag wording that is fine in context. No findings does not mean the URS is complete, correct or approved. A qualified person reviews every finding.</p>
-<p class="small" style="margin-top:18px;max-width:80ch">All sample requirements are invented. This is a teaching tool, not a validated one, and not regulatory advice. The rules match the <a href="https://github.com/nutan1/ai-assisted-csv-validation/blob/main/src/urs_checks.py" target="_blank" rel="noopener">Python checker in the project</a>.</p></section></main>
+<section class="band pale np" id="path" hidden><h2>2. Choose how to work with AI</h2><p class="lead">Both ways end with a person deciding. The difference is whether you form your own view first.</p>
+<fieldset id="ways"><legend class="small" style="margin-top:14px">Way of working</legend><div class="two">
+<label class="way"><input type="radio" name="way" value="compare" checked><b style="display:inline">Rate it yourself, then compare with AI</b><span>You rate risk and testing before you see any AI result. The report shows where you and AI differ.</span><span class="small"><b>Consider it for:</b> a new AI tool, model or prompt, high-risk GxP functions, a new type of system, or periodic checks that people are not just agreeing with AI.</span></label>
+<label class="way"><input type="radio" name="way" value="review"><b style="display:inline">AI first, then you review and approve</b><span>AI drafts everything. You accept, change or reject each item.</span><span class="small"><b>Consider it for:</b> lower-risk or familiar systems, once a comparison has shown the AI is reliable enough for that use and your SOP allows it.</span></label></div>
+<p class="small" style="margin-top:14px;max-width:85ch">These are the author’s suggestions, not a regulation. Your approved SOP decides which way to use.</p>
+<div class="act"><button type="button" class="go" id="go">Continue with this URS</button></div></fieldset></section>
 
-<script src="data.js"></script><script src="rules.js"></script>
-<script>{
-const $=i=>document.getElementById(i),D=window.URS_DATA,U=window.URSRules,MAX=1000;
-const NAMES={vague_term:'Vague wording',weak_modal:'Optional verb',open_ended_list:'Open-ended list',compound_requirement:'Several requirements in one',near_duplicate:'Near-copy',no_mandatory_verb:'No “shall”',empty_requirement:'Empty requirement'};
-const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e};
-let last=[];
-const fail=m=>{$('err').textContent=m;$('err').hidden=!m;if(m)$('results').hidden=true};
-D.samples.forEach(s=>$('sample').add(new Option(s.name,s.id)));$('sample').add(new Option('My own text',''));
-function check(focus){
- let rows;fail('');
- try{rows=U.fromText($('text').value);if(!rows.length)throw Error('Add at least one requirement first.');if(rows.length>MAX)throw Error(`This page checks up to ${MAX} requirements at a time. This text has ${rows.length}.`)}catch(e){fail(e.message);return}
- last=U.runChecks(rows,D.rules);
- const by=new Map(rows.map(r=>[r.req_id,[]])),gaps=last.filter(f=>f.issue_type==='missing_topic');
- // Look IDs up by exact match so an ID that contains a semicolon still works.
- last.filter(f=>f.issue_type!=='missing_topic').forEach(f=>{if(by.has(f.req_ids))by.get(f.req_ids).push(f);else rows.forEach(r=>{if(f.req_ids.startsWith(r.req_id+';')||f.req_ids.endsWith(';'+r.req_id))by.get(r.req_id).push(f)})});
- const hit=[...by.values()].filter(a=>a.length).length,n=last.length,pl=(c,w)=>`${c} ${w}${c===1?'':'s'}`;
- $('sum').textContent=n?`${pl(n,'finding')} to review`:'No findings from these rules';
- $('sub').textContent=`${pl(rows.length,'requirement')} checked. ${hit} with wording to review, ${pl(gaps.length,'missing topic')}.`+(n?'':' A person still needs to review the URS.');
- $('gaps').hidden=!gaps.length;$('gaps').querySelector('ul').replaceChildren(...gaps.map(g=>el('li',g.topic.replace(/_/g,' '))));
- $('rows').replaceChildren(...rows.map(r=>{const fs=by.get(r.req_id),tr=el('tr',null,fs.length?'hit':''),id=el('th',r.req_id),td=el('td');id.scope='row';
-  if(!fs.length)td.textContent='No findings';
-  fs.forEach(f=>{const p=el('p');p.append(el('b',NAMES[f.issue_type]+(f.issue_type==='near_duplicate'?` (${f.req_ids.split(';').join(' and ')})`:'')+'. '),f.detail);td.append(p)});
-  tr.append(id,el('td',r.requirement_text||'(empty)'),td);return tr}));
- $('save').hidden=!n;$('results').hidden=false;
- if(focus){$('sum').focus({preventScroll:true});$('results').scrollIntoView({block:'start'})}
-}
-const load=id=>{const s=D.samples.find(x=>x.id===id);$('text').value=s?U.toText(s.rows):'';$('file').value='';fail('');if(s)check(false);else{$('results').hidden=true;$('text').focus()}};
-$('sample').addEventListener('change',e=>load(e.target.value));
-$('clear').addEventListener('click',()=>{$('sample').value='';load('')});
-$('text').addEventListener('input',()=>{$('sample').value='';$('results').hidden=true;fail('')});
-$('form').addEventListener('submit',e=>{e.preventDefault();check(true)});
-$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('sample').value='';$('results').hidden=true;
- try{if(!/\.(csv|txt)$/i.test(f.name))throw Error('Use a CSV or TXT file. From Word or Excel, copy and paste the requirements, or save as CSV first.');if(f.size>1e6)throw Error('This file is larger than 1 MB. Try a smaller one.');
- const t=await f.text();$('text').value=/\.csv$/i.test(f.name)?U.toText(U.fromCsv(t)):t;check(true)}catch(x){fail(x.message)}});
-$('save').addEventListener('click',()=>{const c=['finding_id','issue_type','req_ids','topic','matched_text','detail'],q=v=>{v=String(v);if(/^[=+\-@\t]/.test(v))v="'"+v;return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- const a=el('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+[c,...last.map(f=>c.map(k=>f[k]))].map(r=>r.map(q).join(',')).join('\r\n')+'\r\n'],{type:'text/csv'}));a.download='urs_rule_findings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
-load(D.samples[0].id);
-}</script></body></html>
+<section class="band np" id="human" hidden><h2 tabindex="-1">Your ratings, before you see AI</h2><p class="lead">Rate as many requirements as you like. Only the ones you finish are compared.</p>
+<p class="small" style="margin-top:10px;max-width:85ch"><b>High:</b> could affect patient safety, product quality or GxP record integrity. <b>Medium:</b> supports a GxP process, but a failure would be noticed and corrected. <b>Low:</b> convenience only. AI is given the same definitions.</p>
+<fieldset id="hset"><table><thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Your risk</th><th scope="col">Your testing (CSA)</th></tr></thead><tbody id="hrows"></tbody></table>
+<div class="act"><button type="button" class="go" id="hlock">Lock my ratings and go to AI</button></div></fieldset><p class="st bad" id="herr" role="alert" hidden></p></section>
+
+<section class="band pale np" id="ai" hidden><h2 tabindex="-1">3. Run the AI three times</h2>
+<p class="lead">Three runs show how steady the answers are. Use three new chats with one model to test repeatability, or three different models to compare views. AI does not see the rule findings or your ratings.</p>
+<fieldset id="aset"><div id="demo" class="note"><b>See it now with saved results.</b> These are three real runs on this sample URS from 25 December 2026, all recorded as the same model, opus 5.6. They are not live.<div class="act"><button type="button" class="go" id="saved">Use the 3 saved AI runs</button></div></div>
+<p style="margin-top:22px;max-width:85ch"><b>Or run it yourself:</b> copy the prompt, paste it into three new chats, then paste each full reply below. This page cannot contact an AI for you. Your URS text goes to whichever AI service you paste it into, so use only an approved one.</p>
+<div class="act"><button type="button" id="copy">Copy the AI prompt</button><span id="copied" role="status" style="align-self:center"></span></div>
+<details class="box"><summary>Read the prompt</summary><textarea id="prompt" readonly aria-label="AI prompt"></textarea></details>
+<div class="three" id="runs"></div>
+<div class="act"><button type="button" class="go" id="build">Build the review report</button></div></fieldset>
+<div class="act"><button type="button" id="unbuild" hidden>Change the AI runs</button></div></section>
+
+<section class="band" id="report" hidden><h2 tabindex="-1">4. Review report</h2><p class="lead" id="status" role="status"></p><p class="small" id="meta" style="margin-top:10px;max-width:95ch"></p>
+<div class="nums" id="nums"></div><p class="note" id="lesson"></p>
+<h3 id="cmph"></h3><p class="lead" id="cmpp"></p><div class="scroll"><table class="wide"><thead id="cmpt"></thead><tbody id="cmp"></tbody></table></div>
+<h3>Your decisions</h3><p class="lead" id="dech"></p>
+<div class="two np"><label for="who">Reviewer name<input type="text" id="who" autocomplete="off"></label><label class="chk" style="align-self:end"><input type="checkbox" id="open">Show only items still to decide</label></div>
+<div id="queue"></div>
+<div class="act"><button type="button" class="go" id="dlq">Download review (CSV)</button><button type="button" id="dlc">Download comparison (CSV)</button><button type="button" id="print">Print or save as PDF</button></div><p class="st bad np" id="rerr" role="alert" hidden></p>
+<p class="small" style="margin-top:22px;max-width:85ch">Teaching example. This report is not an approved validation record or an electronic signature under 21 CFR Part 11. Decisions are lost when the page closes unless you download them.</p></section>
+
+<section class="band pale np"><h2>What each part is good at</h2><ul class="rules">
+<li><b>Rules</b> find the same wording problems every time. They miss contradictions and requirements that say the same thing in different words.</li>
+<li><b>AI</b> can spot problems of meaning and draft tests. It can also be wrong, and its answers can change from run to run. Agreement between runs does not prove an answer is right.</li>
+<li><b>People</b> know the process, the site and the patient impact. They set the final risk and approve the tests.</li></ul>
+<p class="small" style="margin-top:18px;max-width:80ch">All sample requirements are invented. This is a teaching tool, not a validated one, and not regulatory advice. The default rules and report logic match the <a href="https://github.com/nutan1/ai-assisted-csv-validation/tree/main/src" target="_blank" rel="noopener">Python tools in the project</a>.</p></section></main>
+
+<script src="data.js"></script><script src="rules.js"></script><script src="ai.js"></script><script src="app.js"></script></body></html>

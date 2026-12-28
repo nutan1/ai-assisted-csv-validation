@@ -10,14 +10,14 @@
   const OPEN = [word("etc"), word("and so on"), word("including but not limited to"), word("such as"), /and\/or/gi, word("e\\.g")];
 
   // Same rounding as Python: exact halves go to the even digit.
-  const two = x => (x === 0.625 ? "0.62" : x.toFixed(2));
+  const two = x => (x === 0.625 ? "0.62" : x === 0.125 ? "0.12" : x.toFixed(2));
 
   function runChecks(rows, R) {
-    const out = [];
+    const out = [], off = new Set(R.disabled || []); // rule types the user switched off
     const add = (issue_type, ids, detail, matched_text = "", topic = "") =>
-      out.push({ issue_type, req_ids: ids.join(";"), topic, matched_text, detail });
+      off.has(issue_type) || out.push({ issue_type, req_ids: ids.join(";"), topic, matched_text, detail });
     const vagueRe = R.vague_terms.map(t => [t, new RegExp(`(?<![\\p{L}\\p{N}_-])${esc(t)}(?![\\p{L}\\p{N}_-])`, "iu")]);
-    const weakRe = word(R.weak_modals.join("|")), shallRe = word("shall"), stop = new Set(R.stopwords);
+    const weakRe = word(R.weak_modals.map(esc).join("|") || "(?!)"), shallRe = word("shall"), stop = new Set(R.stopwords);
 
     for (const { req_id: id, requirement_text: t } of rows) {
       if (!t) { add("empty_requirement", [id], "The requirement text is empty."); continue; }
@@ -33,7 +33,7 @@
     }
 
     const toks = rows.map(r => new Set((r.requirement_text.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !stop.has(w))));
-    for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
+    if (!off.has("near_duplicate")) for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
       let both = 0;
       for (const w of toks[i]) if (toks[j].has(w)) both++;
       const union = toks[i].size + toks[j].size - both, score = union ? both / union : 0;
@@ -96,5 +96,5 @@
   }
 
   const toText = rows => rows.map(r => `${r.req_id} | ${r.requirement_text}`).join("\n");
-  root.URSRules = { runChecks, fromCsv, fromText, toText };
+  root.URSRules = { runChecks, all: ["vague_term", "weak_modal", "open_ended_list", "compound_requirement", "no_mandatory_verb", "empty_requirement", "near_duplicate", "missing_topic"], fromCsv, fromText, toText };
 })(typeof window === "undefined" ? globalThis : window);
