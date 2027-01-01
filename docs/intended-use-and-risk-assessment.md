@@ -1,6 +1,6 @@
 # Intended Use and Risk Assessment: AI-Assisted Validation Tools
 
-**Status:** Draft v0.1 (proof-of-concept, synthetic data only)
+**Status:** Draft v0.2 (proof-of-concept, synthetic data only)
 **Approach:** Risk-based, in the spirit of FDA Computer Software Assurance and GAMP 5. The tools here support validation work. They are not themselves part of a production GxP system, but they are treated as if they could influence GxP decisions, so they are assessed first.
 
 ## 1. Intended use
@@ -11,7 +11,11 @@
 | Duplicate and stale file finder | Flags identical-content files and files marked superseded or untouched for a long time. | Delete or archive anything. |
 | GxP classifier (LLM) | Proposes GxP or non-GxP for each site and library, with a reason and a confidence score. | Decide scope. A person always makes the final call. |
 | RTM and test case drafter (LLM) | Drafts a traceability matrix and test cases from a URS. | Assign final risk ratings, approve scripts or execute tests. |
-| Deviation drafter (LLM) | Drafts a description and possible cause from a reconciliation exception. | Assess impact, choose corrective action or close a deviation. |
+| Deviation drafter (LLM, planned, not built) | Drafts a description and possible cause from a reconciliation exception. | Assess impact, choose corrective action or close a deviation. |
+
+**Role of the language model:** it only drafts and proposes. It is not used to make critical decisions.
+
+**Context, prevention controls and limits of the comparison:** see `migration-context-and-controls.md`.
 
 **Users:** validation specialists, with QA review.
 **Data:** synthetic only in this repository. Any real use would require an approved environment, data masking and a formal assessment of the model supplier.
@@ -61,6 +65,8 @@ Setting the criteria first prevents me from adjusting the bar after seeing the r
 | RTM drafter | Coverage check and correction log | 3 |
 | Human review log | Sample log showing AI suggestion vs decision | 4 |
 | Summary | Validation summary report for the toolset | 5 |
+
+**Change record, reconciliation 1.1:** a date difference is now called a time zone shift only when it matches a real UTC offset (before: any whole number of hours). Three tests were added. A re-run on the same synthetic data gave the same findings as 1.0. The files in `reports/` are the 1.0 output.
 
 ## 6. Traceability to GAMP 5 and CSA thinking
 

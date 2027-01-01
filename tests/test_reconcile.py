@@ -69,6 +69,23 @@ class TestSourceToTarget(unittest.TestCase):
         self.assertEqual(types(f), ["timezone_date_shift"])
         self.assertIn("-5 hours", f[0]["detail"])
 
+    def test_half_hour_offset_is_timezone_shift(self):
+        f = reconcile.compare(inv(doc(modified_date="2022-01-01T10:00:00Z")),
+                              inv(doc(modified_date="2022-01-01T15:30:00Z")))
+        self.assertEqual(types(f), ["timezone_date_shift"])
+
+    def test_thirty_day_difference_is_not_called_timezone(self):
+        f = reconcile.compare(inv(doc(modified_date="2022-01-01T10:00:00Z")),
+                              inv(doc(modified_date="2022-01-31T10:00:00Z")))
+        self.assertEqual(types(f), ["date_changed"])
+
+    def test_largest_real_offset_is_the_limit(self):
+        s = inv(doc(modified_date="2022-01-01T00:00:00Z"))
+        self.assertEqual(types(reconcile.compare(s, inv(doc(modified_date="2022-01-01T14:00:00Z")))),
+                         ["timezone_date_shift"])
+        self.assertEqual(types(reconcile.compare(s, inv(doc(modified_date="2022-01-01T15:00:00Z")))),
+                         ["date_changed"])
+
     def test_shift_across_midnight_is_noted(self):
         f = reconcile.compare(inv(doc(created_date="2020-01-01T02:30:00Z")),
                               inv(doc(created_date="2019-12-31T21:30:00Z")))

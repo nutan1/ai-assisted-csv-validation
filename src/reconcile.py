@@ -25,9 +25,11 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-TOOL_VERSION = "1.0"
+TOOL_VERSION = "1.1"
 DATE_FMT = "%Y-%m-%dT%H:%M:%SZ"
 MIGRATION_ACCOUNTS = {"svc-migration"}
+# Sizes, in hours, of UTC offsets in real use. Any other date difference is not called a time zone shift.
+UTC_OFFSET_HOURS = {1, 2, 3, 3.5, 4, 4.5, 5, 5.5, 5.75, 6, 6.5, 7, 8, 8.75, 9, 9.5, 10, 10.5, 11, 12, 12.75, 13, 13.75, 14}
 STALE_MARKERS = ("superseded", "obsolete", "deprecated", "do not use")
 
 REQUIRED_COLUMNS = ["doc_id", "site_id", "site_name", "library", "file_name", "file_type", "size_kb", "version",
@@ -188,13 +190,13 @@ def compare(source, target, log=None, migration_accounts=MIGRATION_ACCOUNTS):
                                              f"{field}: a value is not in the format {DATE_FMT}."))
                     continue
                 seconds = int((td - sd).total_seconds())
-                if seconds % 3600 == 0:
+                if abs(seconds) / 3600 in UTC_OFFSET_HOURS:
                     day = "the calendar day changed" if sd.date() != td.date() else "same calendar day"
                     findings.append(_finding("reconciliation", "timezone_date_shift", [s], s[field], t[field],
-                                             f"{field} moved {seconds // 3600:+d} hours ({day}). Looks like a time zone shift."))
+                                             f"{field} moved {seconds / 3600:+g} hours ({day}). Looks like a time zone shift."))
                 else:
                     findings.append(_finding("reconciliation", "date_changed", [s], s[field], t[field],
-                                             f"{field} differs by {seconds} seconds, not a whole number of hours."))
+                                             f"{field} differs by {seconds} seconds, which does not match a time zone offset."))
 
         # permissions
         if s["permission_group"] != t["permission_group"]:

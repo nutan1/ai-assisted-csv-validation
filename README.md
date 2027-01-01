@@ -28,7 +28,7 @@ The migrated data contains **10 planted issues** (missing file, lost version his
 | Find duplicates and stale files | Deterministic script | Owner decides what happens to each file |
 | Propose GxP or non-GxP per site and library | LLM, with reason and confidence | QA makes the final call |
 | Draft traceability matrix and test cases | LLM from the URS | Validation lead reviews, QA approves |
-| Explain mismatches, draft deviations | LLM | Person assesses impact and closes |
+| Explain mismatches, draft deviations (planned, not built) | LLM | Person assesses impact and closes |
 
 Anything that can be checked with a rule is checked with a rule, so results repeat exactly. AI is used only for ambiguous, language-heavy work.
 
@@ -58,7 +58,9 @@ data/
   generate_synthetic_data.py    builds all data from a fixed seed
   synthetic/                    generated CSV files
 docs/
+  migration-context-and-controls.md
   intended-use-and-risk-assessment.md
+  sap-sod-risk-example.md
   synthetic-data-design.md
   phase2-how-to-run.md
   phase3-urs-design.md
@@ -73,7 +75,7 @@ prompts/
   gxp_classification_prompt_v1.md   the exact Phase 2 prompt (version-controlled)
   rtm_draft_prompt_v1.md            the exact Phase 3 prompt
 tests/
-  test_reconcile.py             35 automated tests
+  test_reconcile.py             38 automated tests
   test_gxp_classifier.py        39 automated tests
   test_record_review.py         28 automated tests
   test_urs_checks.py            40 automated tests
@@ -152,6 +154,10 @@ Details and caveats are in `evaluation/phase2_results.md`. This shows the pipeli
 **Review: simulated, not human.** All 54 review items were decided by an AI (Claude Opus 5.6) standing in as reviewer, and are labelled that way. They are not evidence of human oversight, or of how often a person agrees with the AI. A human review is still to be done.
 
 Details and caveats are in `evaluation/phase3_results.md` and `evaluation/phase3_human_review_summary.md`. The URS is small, the weaknesses were planted, and one author wrote the URS, the key and the criteria.
+
+## Worked example: SAP segregation of duties (concept)
+
+A short risk-based example using Understand, Assess, Control and Assure: [docs/sap-sod-risk-example.md](docs/sap-sod-risk-example.md). It is illustrative and has not been tested in this project.
 
 ## Principles
 
